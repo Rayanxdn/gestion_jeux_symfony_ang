@@ -57,3 +57,18 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Question 5
+
+### Services Angular
+
+Deux services créés pour communiquer avec le backend :
+- `JeuService` : gestion des jeux (`/api/jeus`)
+- `PartieService` : gestion des parties (`/api/parties`)
+
+### Commandes Angular utilisées
+
+```bash
+ng generate service services/jeu
+ng generate service services/partie
+```
