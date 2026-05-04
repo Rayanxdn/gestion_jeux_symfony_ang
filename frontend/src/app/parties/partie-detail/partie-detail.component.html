@@ -1,0 +1,13 @@
+<div>
+  @if (partie$ | async; as partie) {
+    <h1>Partie du {{ partie.dateDebut | date:'dd/MM/yyyy HH:mm' }}</h1>
+    <p><strong>Ville :</strong> {{ partie.ville }}</p>
+    <p><strong>Lieu :</strong> {{ partie.nomLieu }}</p>
+    <p><strong>Jeu :</strong> {{ partie.jeu }}</p>
+    <p><strong>Joueurs :</strong> {{ partie.nbJoueurs }}</p>
+    <p><strong>Durée :</strong> {{ partie.duree }} min</p>
+    <p><strong>Commentaire :</strong> {{ partie.commentaire }}</p>
+    <a [routerLink]="['/parties', partie.id, 'edit']">Modifier</a>
+    <a routerLink="/parties">Retour à la liste</a>
+  }
+</div>

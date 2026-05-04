@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 export interface Jeu {
@@ -21,6 +21,8 @@ export interface Jeu {
 })
 export class JeuService {
   private apiUrl = 'http://localhost:8082/api/jeus';
+  private headers = new HttpHeaders({'Content-Type': 'application/ld+json'});
+  private headersPatch = new HttpHeaders({'Content-Type': 'application/merge-patch+json'});
 
   constructor(private http: HttpClient) {}
 
@@ -33,11 +35,11 @@ export class JeuService {
   }
 
   createJeu(jeu: Jeu): Observable<Jeu> {
-    return this.http.post<Jeu>(this.apiUrl, jeu);
+    return this.http.post<Jeu>(this.apiUrl, jeu, { headers: this.headers });
   }
 
   updateJeu(id: number, jeu: Jeu): Observable<Jeu> {
-    return this.http.put<Jeu>(`${this.apiUrl}/${id}`, jeu);
+    return this.http.patch<Jeu>(`${this.apiUrl}/${id}`, jeu, { headers: this.headersPatch });
   }
 
   deleteJeu(id: number): Observable<void> {

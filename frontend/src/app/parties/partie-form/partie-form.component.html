@@ -1,0 +1,22 @@
+<div>
+  <h1>{{ isEdit ? 'Modifier' : 'Ajouter' }} une partie</h1>
+  <form (ngSubmit)="onSubmit()">
+    <label>Date et heure : <input type="datetime-local" [(ngModel)]="partie.dateDebut" name="dateDebut" required /></label>
+    <label>Ville : <input [(ngModel)]="partie.ville" name="ville" required /></label>
+    <label>Nom du lieu : <input [(ngModel)]="partie.nomLieu" name="nomLieu" required /></label>
+    <label>Jeu :
+      @if (jeux$ | async; as response) {
+        <select [(ngModel)]="partie.jeu" name="jeu" required>
+          @for (jeu of response['member']; track jeu.id) {
+            <option [value]="jeu['@id']">{{ jeu.nom }}</option>
+          }
+        </select>
+      }
+    </label>
+    <label>Nombre de joueurs : <input type="number" [(ngModel)]="partie.nbJoueurs" name="nbJoueurs" required /></label>
+    <label>Durée (min) : <input type="number" [(ngModel)]="partie.duree" name="duree" required /></label>
+    <label>Commentaire : <textarea [(ngModel)]="partie.commentaire" name="commentaire"></textarea></label>
+    <button type="submit">{{ isEdit ? 'Modifier' : 'Ajouter' }}</button>
+    <a routerLink="/parties">Annuler</a>
+  </form>
+</div>

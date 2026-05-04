@@ -1,0 +1,35 @@
+<div>
+  <h1>Liste des parties</h1>
+  <a routerLink="/parties/new">Ajouter une partie</a>
+
+  @if (parties$ | async; as response) {
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Lieu</th>
+          <th>Jeu</th>
+          <th>Joueurs</th>
+          <th>Durée</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (partie of response['member']; track partie.id) {
+          <tr>
+            <td>{{ partie.dateDebut | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td>{{ partie.ville }} - {{ partie.nomLieu }}</td>
+            <td>{{ partie.jeu.nom ?? partie.jeu }}</td>
+            <td>{{ partie.nbJoueurs }}</td>
+            <td>{{ partie.duree }} min</td>
+            <td>
+              <a [routerLink]="['/parties', partie.id]">Voir</a>
+              <a [routerLink]="['/parties', partie.id, 'edit']">Modifier</a>
+              <button type="button" (click)="$event.stopPropagation(); deletePartie(partie.id)">Supprimer</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>
