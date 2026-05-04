@@ -102,3 +102,36 @@ ng generate component jeux/jeux-list --standalone
 ng generate component jeux/jeu-detail --standalone
 ng generate component jeux/jeu-form --standalone
 ```
+
+## Question 7
+
+### Composants Angular pour la gestion des parties
+
+Trois composants standalone créés :
+- `PartiesListComponent` : affiche la liste de toutes les parties avec les actions Voir, Modifier, Supprimer (`/parties`)
+- `PartieDetailComponent` : affiche le détail d'une partie spécifique (`/parties/:id`)
+- `PartieFormComponent` : formulaire pour ajouter ou modifier une partie (`/parties/new` et `/parties/:id/edit`)
+
+### Commandes Angular utilisées
+
+```bash
+ng generate component parties/parties-list --standalone
+ng generate component parties/partie-detail --standalone
+ng generate component parties/partie-form --standalone
+```
+
+## Question 8
+
+### Barre de navigation et Material Design
+
+Ajout d'une barre de navigation avec Angular Material (`mat-toolbar`, `mat-button`) contenant les liens vers :
+- `/jeux` : liste des jeux
+- `/parties` : liste des parties
+- `/about` : à propos
+
+### Commandes Angular utilisées
+
+```bash
+ng add @angular/material
+ng generate component navbar --standalone
+```
