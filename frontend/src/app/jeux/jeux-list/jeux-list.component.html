@@ -1,0 +1,35 @@
+<div>
+  <h1>Liste des jeux</h1>
+  <a routerLink="/jeux/new">Ajouter un jeu</a>
+
+  @if (jeux$ | async; as response) {
+    <table>
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Auteur</th>
+          <th>Éditeur</th>
+          <th>Année</th>
+          <th>Mécanique</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (jeu of response['member']; track jeu.id) {
+          <tr>
+            <td>{{ jeu.nom }}</td>
+            <td>{{ jeu.auteur }}</td>
+            <td>{{ jeu.editeur }}</td>
+            <td>{{ jeu.anneePublication }}</td>
+            <td>{{ jeu.mecanique }}</td>
+            <td>
+              <a [routerLink]="['/jeux', jeu.id]">Voir</a>
+              <a [routerLink]="['/jeux', jeu.id, 'edit']">Modifier</a>
+              <button (click)="deleteJeu(jeu.id)">Supprimer</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

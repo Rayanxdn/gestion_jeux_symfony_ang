@@ -1,0 +1,14 @@
+<div>
+  @if (jeu$ | async; as jeu) {
+    <h1>{{ jeu.nom }}</h1>
+    <p><strong>Auteur :</strong> {{ jeu.auteur }}</p>
+    <p><strong>Éditeur :</strong> {{ jeu.editeur }}</p>
+    <p><strong>Année :</strong> {{ jeu.anneePublication }}</p>
+    <p><strong>Joueurs :</strong> {{ jeu.nbJoueursMin }} - {{ jeu.nbJoueursMax }}</p>
+    <p><strong>Durée :</strong> {{ jeu.dureeMin }} - {{ jeu.dureeMax }} min</p>
+    <p><strong>Mécanique :</strong> {{ jeu.mecanique }}</p>
+    <p><strong>Description :</strong> {{ jeu.description }}</p>
+    <a [routerLink]="['/jeux', jeu.id, 'edit']">Modifier</a>
+    <a routerLink="/jeux">Retour à la liste</a>
+  }
+</div>

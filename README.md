@@ -86,3 +86,19 @@ ng generate service services/jeu
 ng generate service services/partie
 ```
 
+## Question 6
+
+### Composants Angular pour la gestion des jeux
+
+Trois composants standalone créés :
+- `JeuxListComponent` : affiche la liste de tous les jeux avec les actions Voir, Modifier, Supprimer (`/jeux`)
+- `JeuDetailComponent` : affiche le détail d'un jeu spécifique (`/jeux/:id`)
+- `JeuFormComponent` : formulaire pour ajouter ou modifier un jeu (`/jeux/new` et `/jeux/:id/edit`)
+
+### Commandes Angular utilisées
+
+```bash
+ng generate component jeux/jeux-list --standalone
+ng generate component jeux/jeu-detail --standalone
+ng generate component jeux/jeu-form --standalone
+```

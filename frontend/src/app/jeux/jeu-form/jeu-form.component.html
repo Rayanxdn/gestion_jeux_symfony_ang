@@ -1,0 +1,23 @@
+<div>
+  <h1>{{ isEdit ? 'Modifier' : 'Ajouter' }} un jeu</h1>
+  <form (ngSubmit)="onSubmit()">
+    <label>Nom : <input [(ngModel)]="jeu.nom" name="nom" required /></label>
+    <label>Auteur : <input [(ngModel)]="jeu.auteur" name="auteur" required /></label>
+    <label>Éditeur : <input [(ngModel)]="jeu.editeur" name="editeur" required /></label>
+    <label>Année : <input type="number" [(ngModel)]="jeu.anneePublication" name="anneePublication" required /></label>
+    <label>Joueurs min : <input type="number" [(ngModel)]="jeu.nbJoueursMin" name="nbJoueursMin" required /></label>
+    <label>Joueurs max : <input type="number" [(ngModel)]="jeu.nbJoueursMax" name="nbJoueursMax" required /></label>
+    <label>Durée min : <input type="number" [(ngModel)]="jeu.dureeMin" name="dureeMin" required /></label>
+    <label>Durée max : <input type="number" [(ngModel)]="jeu.dureeMax" name="dureeMax" required /></label>
+    <label>Mécanique :
+      <select [(ngModel)]="jeu.mecanique" name="mecanique" required>
+        @for (m of mecaniques; track m) {
+          <option [value]="m">{{ m }}</option>
+        }
+      </select>
+    </label>
+    <label>Description : <textarea [(ngModel)]="jeu.description" name="description" required></textarea></label>
+    <button type="submit">{{ isEdit ? 'Modifier' : 'Ajouter' }}</button>
+    <a routerLink="/jeux">Annuler</a>
+  </form>
+</div>
