@@ -47,3 +47,15 @@ php bin/console make:migration
 php bin/console doctrine:migrations:migrate
 php -S 0.0.0.0:8000 -t public/
 ```
+
+## Question 3
+
+### Fixtures
+
+10 jeux réels ajoutés avec une répartition non équilibrée de 50 parties.
+
+### Commandes Symfony utilisées
+
+```bash
+php bin/console doctrine:fixtures:load
+```
