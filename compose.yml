@@ -4,10 +4,10 @@ services:
       context: .
       dockerfile: Dockerfile_symfony
       args:
-        USERNAME: username
-        UID: 666
-        EMAIL: username@user.me
-        NAME: "User Name"
+        USERNAME: rayan
+        UID: 1000
+        EMAIL: rayane.touak@etu.univ-orleans.fr
+        NAME: "Touak Rayane"
     container_name: symfony_server
     volumes:
       - ./backend:/var/www/html
@@ -24,10 +24,10 @@ services:
       context: .
       dockerfile: Dockerfile_angular
       args:
-        USERNAME: username
-        UID: 666
-        EMAIL: username@user.me
-        NAME: "User Name"
+        USERNAME: rayan
+        UID: 1000
+        EMAIL: rayane.touak@etu.univ-orleans.fr
+        NAME: "Touak Rayane"
     container_name: angular_server
     volumes:
       - ./frontend:/var/www/html
