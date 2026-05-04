@@ -71,3 +71,18 @@ Composant standalone avec l'URL `/about` affichant la description de l'applicati
 ng generate component about --standalone
 ng serve --host 0.0.0.0
 ```
+## Question 5
+
+### Services Angular
+
+Deux services créés pour communiquer avec le backend :
+- `JeuService` : gestion des jeux (`/api/jeus`)
+- `PartieService` : gestion des parties (`/api/parties`)
+
+### Commandes Angular utilisées
+
+```bash
+ng generate service services/jeu
+ng generate service services/partie
+```
+
