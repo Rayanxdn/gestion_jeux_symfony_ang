@@ -1,0 +1,25 @@
+FROM node:22-alpine
+LABEL AUTHOR="Frédéric Loulergue"
+
+# Arguments nécessaires
+ARG USERNAME
+ARG UID
+ARG EMAIL
+ARG NAME
+
+# Installation d'Angular
+RUN apk --no-cache update && \
+    apk --no-cache add bash git shadow && \
+    npm install -g typescript @angular/cli@^21 && \
+    # Gestion user
+    echo "UID_MAX 9223372036854775807" > /etc/login.defs && \
+    /usr/sbin/useradd -m -s /bin/sh -u "$UID" $USERNAME
+
+# Spécifique à l'utilisateur
+USER $USERNAME
+# Configuration de git
+RUN git config --global user.email "$EMAIL" && \
+    git config --global user.name "$NAME"
+
+WORKDIR /var/www/html
+CMD ["/bin/bash"]
