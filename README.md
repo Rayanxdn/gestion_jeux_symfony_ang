@@ -59,3 +59,15 @@ php -S 0.0.0.0:8000 -t public/
 ```bash
 php bin/console doctrine:fixtures:load
 ```
+## Question 4
+
+### Composant About
+
+Composant standalone avec l'URL `/about` affichant la description de l'application et les concepteurs.
+
+### Commandes Angular utilisées
+
+```bash
+ng generate component about --standalone
+ng serve --host 0.0.0.0
+```
