@@ -26,3 +26,24 @@
 ### Commandes utilisées
 
 Aucune commande Symfony ou Angular pour cette question.
+
+## Question 2
+
+### Points d'entrée de l'API
+
+| Ressource | Endpoint |
+|---|---|
+| Jeux | `/api/jeus` |
+| Parties | `/api/parties` |
+
+### Commandes Symfony utilisées
+
+```bash
+/tmp/composer install
+php bin/console cache:clear
+php bin/console make:entity Jeu
+php bin/console make:entity Partie
+php bin/console make:migration
+php bin/console doctrine:migrations:migrate
+php -S 0.0.0.0:8000 -t public/
+```

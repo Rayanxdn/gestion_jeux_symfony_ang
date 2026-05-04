@@ -5,7 +5,7 @@ services:
       dockerfile: Dockerfile_symfony
       args:
         USERNAME: rayan
-        UID: 1000
+        UID: 1001
         EMAIL: rayane.touak@etu.univ-orleans.fr
         NAME: "Touak Rayane"
     container_name: symfony_server
@@ -25,7 +25,7 @@ services:
       dockerfile: Dockerfile_angular
       args:
         USERNAME: rayan
-        UID: 1000
+        UID: 1001
         EMAIL: rayane.touak@etu.univ-orleans.fr
         NAME: "Touak Rayane"
     container_name: angular_server
