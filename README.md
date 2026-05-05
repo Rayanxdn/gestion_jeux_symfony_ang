@@ -135,3 +135,32 @@ Ajout d'une barre de navigation avec Angular Material (`mat-toolbar`, `mat-butto
 ng add @angular/material
 ng generate component navbar --standalone
 ```
+
+## Question 9
+
+### Système d'authentification JWT
+
+Mise en place d'un système d'authentification complet :
+- Inscription avec choix du rôle (`ROLE_USER` ou `ROLE_ADMIN`)
+- Connexion avec génération d'un token JWT
+- Déconnexion avec suppression du token
+- Affichage de l'email de l'utilisateur connecté dans la navbar
+- Intercepteur HTTP pour envoyer automatiquement le token JWT dans chaque requête
+
+### Commandes Symfony utilisées
+
+```bash
+php bin/console make:user
+/tmp/composer require lexik/jwt-authentication-bundle
+php bin/console lexik:jwt:generate-keypair
+php bin/console make:migration
+php bin/console doctrine:migrations:migrate
+```
+
+### Commandes Angular utilisées
+
+```bash
+ng generate service services/auth
+ng generate component auth/login --standalone
+ng generate component auth/register --standalone
+```

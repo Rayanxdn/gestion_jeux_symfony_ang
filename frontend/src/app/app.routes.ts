@@ -6,8 +6,12 @@ import { JeuFormComponent } from './jeux/jeu-form/jeu-form.component';
 import { PartiesListComponent } from './parties/parties-list/parties-list.component';
 import { PartieDetailComponent } from './parties/partie-detail/partie-detail.component';
 import { PartieFormComponent } from './parties/partie-form/partie-form.component';
+import { LoginComponent } from './auth/login/login.component';
+import { RegisterComponent } from './auth/register/register.component';
 
 export const routes: Routes = [
+  { path: 'login', component: LoginComponent },
+  { path: 'register', component: RegisterComponent },
   { path: 'about', component: AboutComponent },
   { path: 'jeux', component: JeuxListComponent },
   { path: 'jeux/new', component: JeuFormComponent },
@@ -17,5 +21,5 @@ export const routes: Routes = [
   { path: 'parties/new', component: PartieFormComponent },
   { path: 'parties/:id', component: PartieDetailComponent },
   { path: 'parties/:id/edit', component: PartieFormComponent },
-  { path: '', redirectTo: 'jeux', pathMatch: 'full' }
+  { path: '', redirectTo: 'login', pathMatch: 'full' }
 ];
