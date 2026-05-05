@@ -5,13 +5,30 @@ namespace App\DataFixtures;
 use App\Entity\Jeu;
 use App\Entity\Partie;
 use App\Entity\Mecanique;
+use App\Entity\User;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 
 class AppFixtures extends Fixture
 {
+    public function __construct(private UserPasswordHasherInterface $passwordHasher)
+    {
+    }
     public function load(ObjectManager $manager): void
     {
+        $user = new User();
+        $user->setEmail('user@test.fr');
+        $user->setRoles(['ROLE_USER']);
+        $user->setPassword($this->passwordHasher->hashPassword($user, 'password'));
+        $manager->persist($user);
+
+        $admin = new User();
+        $admin->setEmail('admin@test.fr');
+        $admin->setRoles(['ROLE_ADMIN']);
+        $admin->setPassword($this->passwordHasher->hashPassword($admin, 'password'));
+        $manager->persist($admin);
+
         // 10 jeux réels
         $jeuxData = [
             [
@@ -187,6 +204,7 @@ class AppFixtures extends Fixture
                 $partie->setVille($villes[array_rand($villes)]);
                 $partie->setNomLieu($lieux[array_rand($lieux)]);
                 $partie->setJeu($jeux[$jeuIndex]);
+                $partie->setProprietaire($user);
                 $nbJoueursMin = $jeux[$jeuIndex]->getNbJoueursMin();
                 $nbJoueursMax = $jeux[$jeuIndex]->getNbJoueursMax();
                 $partie->setNbJoueurs(rand($nbJoueursMin, $nbJoueursMax));

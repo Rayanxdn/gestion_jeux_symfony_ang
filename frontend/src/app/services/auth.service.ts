@@ -57,4 +57,8 @@ export class AuthService {
   isLoggedIn(): boolean {
     return this.currentUser() !== null;
   }
+
+  isAdmin(): boolean {
+    return this.currentUser()?.roles?.includes('ROLE_ADMIN') ?? false;
+  }
 }

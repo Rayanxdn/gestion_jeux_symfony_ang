@@ -23,6 +23,7 @@ export class PartieFormComponent implements OnInit {
     duree: 30,
     commentaire: ''
   };
+
   jeux$!: Observable<any>;
   isEdit = false;
   id!: number;
@@ -37,6 +38,7 @@ export class PartieFormComponent implements OnInit {
   ngOnInit(): void {
     this.jeux$ = this.jeuService.getJeux();
     const id = this.route.snapshot.paramMap.get('id');
+
     if (id) {
       this.isEdit = true;
       this.id = Number(id);
@@ -44,11 +46,16 @@ export class PartieFormComponent implements OnInit {
     }
   }
 
+  goBack(): void {
+    this.router.navigate(['/parties']);
+  }
+
   onSubmit(): void {
     const partieToSend = {
       ...this.partie,
       dateDebut: new Date(this.partie.dateDebut).toISOString()
     };
+
     if (this.isEdit) {
       this.partieService.updatePartie(this.id, partieToSend).subscribe(() => {
         this.router.navigate(['/parties']);

@@ -164,3 +164,40 @@ ng generate service services/auth
 ng generate component auth/login --standalone
 ng generate component auth/register --standalone
 ```
+## Question 10
+
+### Gestion des droits d'accès
+
+Mise en place d’un contrôle d’accès selon l’état de connexion et le rôle de l’utilisateur.
+
+- Utilisateur non connecté :
+  - Peut consulter les jeux
+  - Ne peut pas accéder aux parties
+
+- Utilisateur connecté :
+  - Peut consulter, ajouter, modifier et supprimer uniquement les parties dont il est propriétaire
+  - Ne peut pas ajouter, modifier ou supprimer les jeux
+
+- Administrateur :
+  - Peut ajouter, modifier et supprimer les jeux
+
+### Implémentation
+
+- Backend :
+  - Ajout d’un propriétaire à l’entité Partie
+  - Sécurisation des opérations API Platform avec ROLE_USER, ROLE_ADMIN et le propriétaire de la partie
+  - Autorisation de consultation des jeux sans connexion
+
+- Frontend :
+  - Ajout de méthodes dans AuthService pour connaître l’état de connexion et le rôle administrateur
+  - Affichage du lien vers les parties uniquement pour les utilisateurs connectés
+  - Affichage des boutons d’ajout, modification et suppression des jeux uniquement pour les administrateurs
+
+### Commandes utilisées
+
+```bash
+mkdir -p frontend/src/app/guards
+php bin/console make:migration
+php bin/console doctrine:migrations:migrate
+php bin/console doctrine:fixtures:load --no-interaction
+```

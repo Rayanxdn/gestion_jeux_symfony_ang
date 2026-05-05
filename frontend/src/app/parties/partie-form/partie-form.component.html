@@ -17,6 +17,6 @@
     <label>Durée (min) : <input type="number" [(ngModel)]="partie.duree" name="duree" required /></label>
     <label>Commentaire : <textarea [(ngModel)]="partie.commentaire" name="commentaire"></textarea></label>
     <button type="submit">{{ isEdit ? 'Modifier' : 'Ajouter' }}</button>
-    <a routerLink="/parties">Annuler</a>
+    <button type="button" (click)="goBack()">Annuler</button>
   </form>
 </div>

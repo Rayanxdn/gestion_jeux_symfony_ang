@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { JeuService, Jeu } from '../../services/jeu.service';
-import { Mecanique } from '../../services/mecanique.enum';
 
 @Component({
   selector: 'app-jeu-form',
@@ -17,15 +16,17 @@ export class JeuFormComponent implements OnInit {
     nom: '',
     auteur: '',
     editeur: '',
-    anneePublication: 2024,
-    nbJoueursMin: 2,
+    anneePublication: 2000,
+    nbJoueursMin: 1,
     nbJoueursMax: 4,
     dureeMin: 30,
     dureeMax: 60,
     mecanique: '',
     description: ''
   };
-  mecaniques = Object.values(Mecanique);
+
+  mecaniques = ['COOPERATION', 'PLACEMENT_OUVRIERS', 'DECK_BUILDING', 'DRAFT', 'ENCHERES', 'CARTES'];
+
   isEdit = false;
   id!: number;
 
@@ -42,6 +43,10 @@ export class JeuFormComponent implements OnInit {
       this.id = Number(id);
       this.jeuService.getJeu(this.id).subscribe(jeu => this.jeu = jeu);
     }
+  }
+
+  goBack(): void {
+    this.router.navigate(['/jeux']);
   }
 
   onSubmit(): void {

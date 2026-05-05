@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { JeuService, Jeu } from '../../services/jeu.service';
+import { AuthService } from '../../services/auth.service';
 import { Observable } from 'rxjs';
 
 @Component({
@@ -14,7 +15,7 @@ import { Observable } from 'rxjs';
 export class JeuxListComponent implements OnInit {
   jeux$!: Observable<any>;
 
-  constructor(private jeuService: JeuService) {}
+  constructor(private jeuService: JeuService, public authService: AuthService) {}
 
   ngOnInit(): void {
     this.jeux$ = this.jeuService.getJeux();

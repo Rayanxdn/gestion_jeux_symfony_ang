@@ -4,10 +4,10 @@ services:
       context: .
       dockerfile: Dockerfile_symfony
       args:
-        USERNAME: rayan
+        USERNAME: kamilia
         UID: 1001
-        EMAIL: rayane.touak@etu.univ-orleans.fr
-        NAME: "Touak Rayane"
+        EMAIL: kamilia.hacini@etu.univ-orleans.fr
+        NAME: "Hacini Kamilia"
     container_name: symfony_server
     volumes:
       - ./backend:/var/www/html
@@ -24,10 +24,10 @@ services:
       context: .
       dockerfile: Dockerfile_angular
       args:
-        USERNAME: rayan
+        USERNAME: kamilia
         UID: 1001
-        EMAIL: rayane.touak@etu.univ-orleans.fr
-        NAME: "Touak Rayane"
+        EMAIL: kamilia.hacini@etu.univ-orleans.fr
+        NAME: "Hacini Kamilia"
     container_name: angular_server
     volumes:
       - ./frontend:/var/www/html

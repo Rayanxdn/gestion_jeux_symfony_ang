@@ -18,6 +18,6 @@
     </label>
     <label>Description : <textarea [(ngModel)]="jeu.description" name="description" required></textarea></label>
     <button type="submit">{{ isEdit ? 'Modifier' : 'Ajouter' }}</button>
-    <a routerLink="/jeux">Annuler</a>
+    <button type="button" (click)="goBack()">Annuler</button>
   </form>
 </div>

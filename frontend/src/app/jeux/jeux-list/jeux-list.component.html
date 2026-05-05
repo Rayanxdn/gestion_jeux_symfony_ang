@@ -1,6 +1,9 @@
 <div>
   <h1>Liste des jeux</h1>
-  <a routerLink="/jeux/new">Ajouter un jeu</a>
+
+  @if (authService.isAdmin()) {
+    <a routerLink="/jeux/new">Ajouter un jeu</a>
+  }
 
   @if (jeux$ | async; as response) {
     <table>
@@ -24,8 +27,10 @@
             <td>{{ jeu.mecanique }}</td>
             <td>
               <a [routerLink]="['/jeux', jeu.id]">Voir</a>
-              <a [routerLink]="['/jeux', jeu.id, 'edit']">Modifier</a>
-              <button (click)="deleteJeu(jeu.id)">Supprimer</button>
+              @if (authService.isAdmin()) {
+                <a [routerLink]="['/jeux', jeu.id, 'edit']">Modifier</a>
+                <button (click)="deleteJeu(jeu.id)">Supprimer</button>
+              }
             </td>
           </tr>
         }
