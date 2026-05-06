@@ -46,7 +46,6 @@ export class PartiesListComponent implements OnInit {
     ]).pipe(
       map(([partiesResponse, jeuxResponse]) => {
         const jeux = jeuxResponse['member'] ?? [];
-
         const jeuxByIri = new Map<string, string>();
 
         for (const jeu of jeux) {

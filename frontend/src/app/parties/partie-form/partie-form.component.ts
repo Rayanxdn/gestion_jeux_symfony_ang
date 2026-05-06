@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Observable } from 'rxjs';
 
 import { PartieService, Partie } from '../../services/partie.service';
@@ -19,7 +19,6 @@ import { MatSelectModule } from '@angular/material/select';
   imports: [
     CommonModule,
     FormsModule,
-    RouterLink,
     MatButtonModule,
     MatCardModule,
     MatFormFieldModule,
@@ -53,6 +52,7 @@ export class PartieFormComponent implements OnInit {
 
   ngOnInit(): void {
     this.jeux$ = this.jeuService.getJeux();
+
     const id = this.route.snapshot.paramMap.get('id');
 
     if (id) {
@@ -62,10 +62,31 @@ export class PartieFormComponent implements OnInit {
       this.partieService.getPartie(this.id).subscribe(partie => {
         this.partie = {
           ...partie,
-          dateDebut: this.toDateTimeLocalValue(partie.dateDebut)
+          dateDebut: this.toDateTimeLocalValue(partie.dateDebut),
+          jeu: this.resolveJeuIri(partie.jeu)
         };
       });
     }
+  }
+
+  resolveJeuIri(jeu: any): string {
+    if (!jeu) {
+      return '';
+    }
+
+    if (typeof jeu === 'string') {
+      return jeu;
+    }
+
+    if (jeu['@id']) {
+      return jeu['@id'];
+    }
+
+    if (jeu.id) {
+      return `/api/jeus/${jeu.id}`;
+    }
+
+    return '';
   }
 
   toDateTimeLocalValue(value: string): string {
