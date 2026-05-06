@@ -496,3 +496,205 @@ Technologies utilisées :
 Fichier d’installation des packages :
 extension.sh
 ```
+
+---
+
+### Extension 2 : Mode jour / mode nuit
+
+Nous avons également conçu une deuxième extension intitulée **Mode jour / mode nuit**.
+
+L’objectif de cette extension est d’améliorer le confort visuel et l’expérience utilisateur de l’application en permettant à l’utilisateur de choisir entre deux thèmes d’affichage.
+
+Le thème actuel de l’application correspond au **mode nuit**. Il repose sur une identité visuelle sombre avec des couleurs grenat et noir, ce qui donne une ambiance cohérente avec l’univers des jeux de société.
+
+L’extension ajoute un **mode jour**, plus clair, afin de rendre l’interface plus lisible pour les utilisateurs qui préfèrent une ambiance visuelle moins sombre.
+
+Cette extension permet donc à l’utilisateur de basculer entre :
+
+- un mode nuit, sombre, basé sur la palette grenat/noir ;
+- un mode jour, plus clair, tout en conservant les couleurs principales de l’application.
+
+### Objectifs de l’extension
+
+Cette extension a plusieurs objectifs :
+
+- améliorer le confort de lecture ;
+- proposer une interface plus accessible ;
+- permettre à l’utilisateur de personnaliser l’affichage ;
+- conserver l’identité visuelle du projet ;
+- rendre le frontend plus professionnel.
+
+Le mode jour/nuit permet aussi de montrer que l’interface n’est pas figée et que l’application peut s’adapter aux préférences de l’utilisateur.
+
+### Fonctionnement prévu
+
+Un bouton est ajouté dans la barre de navigation.
+
+Ce bouton permet de basculer entre les deux thèmes :
+
+```text
+☀️ Mode jour
+🌙 Mode nuit
+```
+
+Lorsque l’utilisateur clique sur le bouton, l’application change dynamiquement de thème.
+
+Le choix de l’utilisateur est sauvegardé dans le navigateur grâce au `localStorage`.
+
+Ainsi, si l’utilisateur choisit le mode jour puis recharge la page, l’application reste en mode jour. De la même manière, s’il choisit le mode nuit, ce choix est conservé.
+
+### Choix technique
+
+L’extension repose sur l’utilisation de variables CSS.
+
+Le thème nuit est défini comme thème par défaut avec les couleurs actuelles du projet :
+
+```text
+noir
+grenat
+bordeaux
+texte clair
+cartes sombres
+```
+
+Le thème jour est défini avec des couleurs plus claires :
+
+```text
+fond clair
+cartes blanches ou rosées
+texte sombre
+grenat conservé comme couleur principale
+```
+
+Techniquement, Angular change un attribut sur l’élément HTML principal :
+
+```html
+<html data-theme="dark">
+```
+
+ou :
+
+```html
+<html data-theme="light">
+```
+
+Les styles CSS utilisent ensuite cet attribut pour appliquer les bonnes couleurs.
+
+### Données utilisées
+
+Cette extension ne nécessite aucune nouvelle donnée métier.
+
+Elle ne modifie pas :
+
+- les jeux ;
+- les parties ;
+- les utilisateurs ;
+- les rôles ;
+- le backend ;
+- la base de données.
+
+Elle concerne uniquement l’interface utilisateur.
+
+### Fichiers concernés
+
+Les principaux fichiers concernés par cette extension sont :
+
+```text
+frontend/src/app/services/theme.service.ts
+frontend/src/app/navbar/navbar.component.ts
+frontend/src/app/navbar/navbar.component.html
+frontend/src/app/navbar/navbar.component.scss
+frontend/src/app/app.component.scss
+frontend/src/styles.scss
+```
+
+### Packages supplémentaires
+
+Cette extension ne nécessite pas l’installation de package supplémentaire.
+
+Elle utilise uniquement :
+
+- Angular ;
+- les variables CSS ;
+- le `localStorage`.
+
+Par conséquent, aucune commande supplémentaire n’est ajoutée dans `extension.sh` pour cette extension.
+
+Le fichier `extension.sh` reste uniquement utilisé pour les dépendances nécessaires à l’extension cartographique, notamment Leaflet.
+
+### Justification de l’extension
+
+Cette extension est pertinente car elle améliore directement l’expérience utilisateur.
+
+Elle apporte une fonctionnalité visible sur l’ensemble de l’application et pas seulement sur une page précise.
+
+Elle permet également de rendre l’application plus agréable à utiliser selon les préférences de chacun.
+
+Le mode nuit conserve l’ambiance sombre et grenat choisie pour le projet. Le mode jour apporte une alternative plus claire, plus lisible et plus confortable.
+
+Cette extension améliore donc :
+
+- l’ergonomie ;
+- l’accessibilité ;
+- la personnalisation ;
+- la qualité visuelle du frontend.
+
+### Résultat attendu
+
+À la fin de l’implémentation, l’utilisateur peut cliquer sur un bouton dans la navbar pour changer de thème.
+
+Le thème est appliqué à l’ensemble de l’application :
+
+- page des jeux ;
+- page des parties ;
+- formulaires ;
+- page à propos ;
+- page statistiques ;
+- navbar ;
+- cartes ;
+- tableaux.
+
+Le choix du thème est conservé même après rechargement de la page.
+
+### Limites
+
+Cette extension ne change pas le fonctionnement métier de l’application.
+
+Elle ne modifie pas les données ni les règles de sécurité.
+
+Son objectif est principalement lié à l’interface utilisateur et au confort visuel.
+
+### Améliorations possibles
+
+Plusieurs améliorations pourraient être ajoutées par la suite :
+
+- détecter automatiquement le thème préféré du système ;
+- ajouter une animation de transition entre les deux thèmes ;
+- proposer plusieurs palettes de couleurs ;
+- permettre à l’utilisateur de choisir une couleur principale ;
+- adapter plus finement certains composants Angular Material au thème choisi.
+
+### Résumé de l’extension
+
+```text
+Nom de l’extension :
+Mode jour / mode nuit
+
+Objectif :
+Permettre à l’utilisateur de choisir entre une interface sombre et une interface claire.
+
+Fonctionnalités principales :
+- bouton de changement de thème ;
+- mode nuit basé sur la palette grenat/noir ;
+- mode jour plus clair ;
+- sauvegarde du choix dans localStorage ;
+- application du thème à tout le frontend.
+
+Technologies utilisées :
+- Angular
+- CSS variables
+- localStorage
+
+Packages supplémentaires :
+Aucun
+```

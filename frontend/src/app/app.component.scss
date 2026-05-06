@@ -3,9 +3,9 @@
   padding: 32px;
   box-sizing: border-box;
   background:
-    radial-gradient(circle at top left, rgba(117, 23, 51, 0.82), transparent 34%),
-    radial-gradient(circle at bottom right, rgba(101, 19, 41, 0.68), transparent 32%),
-    #000000;
+    radial-gradient(circle at top left, var(--glow-top), transparent 34%),
+    radial-gradient(circle at bottom right, var(--glow-bottom), transparent 32%),
+    var(--shell-bg);
 }
 
 @media (max-width: 768px) {
