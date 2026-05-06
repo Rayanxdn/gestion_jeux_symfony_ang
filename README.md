@@ -59,6 +59,7 @@ php -S 0.0.0.0:8000 -t public/
 ```bash
 php bin/console doctrine:fixtures:load
 ```
+
 ## Question 4
 
 ### Composant About
@@ -71,6 +72,7 @@ Composant standalone avec l'URL `/about` affichant la description de l'applicati
 ng generate component about --standalone
 ng serve --host 0.0.0.0
 ```
+
 ## Question 5
 
 ### Services Angular
@@ -164,6 +166,7 @@ ng generate service services/auth
 ng generate component auth/login --standalone
 ng generate component auth/register --standalone
 ```
+
 ## Question 10
 
 ### Gestion des droits d'accès
@@ -200,4 +203,296 @@ mkdir -p frontend/src/app/guards
 php bin/console make:migration
 php bin/console doctrine:migrations:migrate
 php bin/console doctrine:fixtures:load --no-interaction
+```
+
+## Question 11
+
+### Extension proposée : Observatoire ludique cartographique
+
+Pour la question 11, nous avons choisi de concevoir une extension intitulée **Observatoire ludique cartographique**.
+
+L’objectif de cette extension est de transformer l’application en un outil d’analyse des parties de jeux de société. Jusqu’à la question 10, l’application permet principalement de gérer des jeux, d’enregistrer des parties, de gérer l’authentification et de contrôler les droits d’accès selon les rôles.
+
+Avec cette extension, l’application ne se limite plus seulement à stocker et afficher des données. Elle permet aussi de les exploiter afin de mieux comprendre les habitudes de jeu du groupe.
+
+L’extension ajoute une nouvelle page côté frontend :
+
+```text
+/statistiques
+```
+
+Cette page a pour objectif de regrouper :
+- des statistiques générales sur les jeux et les parties ;
+- des classements automatiques ;
+- une synthèse automatique des habitudes de jeu ;
+- une carte interactive permettant de visualiser géographiquement les lieux où les parties ont été jouées.
+
+### Objectifs de l’extension
+
+Cette extension doit permettre de répondre automatiquement à plusieurs questions à partir des données déjà enregistrées dans l’application :
+
+- Combien de jeux sont disponibles dans la ludothèque ?
+- Combien de parties ont été enregistrées ?
+- Quelle est la durée moyenne des parties ?
+- Combien de joueurs participent en moyenne à une partie ?
+- Quel est le jeu le plus joué ?
+- Quelle est la ville la plus active ?
+- Quel est le lieu le plus fréquent ?
+- Quelles sont les villes où le groupe joue le plus ?
+- Quels sont les lieux les plus utilisés ?
+- Où se situent géographiquement les lieux de parties ?
+
+L’extension permet donc d’obtenir une vision globale des pratiques de jeu du groupe.
+
+### Données utilisées
+
+L’extension repose uniquement sur les données déjà présentes dans l’application. Elle ne nécessite pas de modification de l’entité `Partie` ni de l’entité `Jeu`.
+
+Elle utilise principalement l’entité `Partie`.
+
+| Propriété | Utilisation dans l’extension |
+|---|---|
+| `dateDebut` | Permet d’identifier la date de la partie |
+| `ville` | Permet d’analyser les villes les plus actives et de placer les marqueurs sur la carte |
+| `nomLieu` | Permet d’analyser les lieux les plus fréquents |
+| `jeu` | Permet de déterminer les jeux les plus joués |
+| `nbJoueurs` | Permet de calculer le nombre moyen de joueurs |
+| `duree` | Permet de calculer la durée moyenne des parties |
+| `commentaire` | Peut être utilisé pour enrichir l’analyse des parties |
+
+Elle utilise également l’entité `Jeu`.
+
+| Propriété | Utilisation dans l’extension |
+|---|---|
+| `nom` | Permet d’afficher le nom du jeu dans les classements |
+| `mecanique` | Permet d’identifier les mécaniques les plus représentées |
+| `dureeMin` / `dureeMax` | Peuvent être comparées avec la durée réelle des parties |
+| `nbJoueursMin` / `nbJoueursMax` | Peuvent être comparés avec le nombre réel de joueurs |
+
+Les données seront récupérées côté Angular grâce aux services déjà existants :
+- `JeuService`
+- `PartieService`
+
+### Statistiques générales prévues
+
+La page d’observatoire affichera plusieurs cartes statistiques.
+
+Les indicateurs prévus sont les suivants :
+
+| Statistique | Description |
+|---|---|
+| Nombre total de jeux | Nombre de jeux enregistrés dans la ludothèque |
+| Nombre total de parties | Nombre de parties enregistrées |
+| Durée moyenne | Moyenne des durées réelles des parties |
+| Nombre moyen de joueurs | Moyenne du nombre de joueurs par partie |
+| Jeu le plus joué | Jeu associé au plus grand nombre de parties |
+| Ville la plus active | Ville dans laquelle le plus de parties ont été jouées |
+| Lieu le plus fréquent | Lieu précis le plus utilisé |
+| Mécanique principale | Mécanique la plus représentée dans les jeux |
+
+Ces statistiques permettent d’avoir une vue rapide de l’activité globale de l’application.
+
+### Classements prévus
+
+L’extension proposera également des classements automatiques.
+
+Les classements prévus sont :
+- top 5 des jeux les plus joués ;
+- top 5 des villes les plus actives ;
+- top 5 des lieux les plus fréquents.
+
+Exemple de classement attendu :
+
+```text
+Top jeux :
+1. Catan — 12 parties
+2. Azul — 8 parties
+3. Dixit — 6 parties
+```
+
+Ces classements permettent de visualiser rapidement les éléments les plus importants de l’historique des parties.
+
+### Carte interactive des lieux de parties
+
+Une partie importante de l’extension est l’ajout d’une vraie carte interactive.
+
+Cette carte permettra d’afficher les lieux de parties à partir des champs déjà présents dans l’entité `Partie` :
+- `ville`
+- `nomLieu`
+
+Exemple :
+
+```text
+Ville : Orléans
+Nom du lieu : Café des jeux
+```
+
+L’objectif est de placer automatiquement un marqueur sur la carte pour représenter les villes ou lieux dans lesquels des parties ont été jouées.
+
+Chaque marqueur affichera des informations utiles, par exemple :
+- le nom du lieu ;
+- la ville ;
+- le nombre de parties jouées à cet endroit ;
+- la durée moyenne des parties dans ce lieu ;
+- les jeux joués dans ce lieu.
+
+### Choix technique pour la carte
+
+Nous ne souhaitons pas modifier le backend pour ajouter des propriétés comme `latitude` ou `longitude` à l’entité `Partie`.
+
+L’extension utilisera donc un système de géocodage automatique côté frontend.
+
+Le principe est le suivant :
+1. Angular récupère les parties depuis l’API.
+2. Pour chaque lieu unique, Angular construit une recherche à partir de `nomLieu` et `ville`.
+3. Le lieu est envoyé à un service de géocodage.
+4. Le service renvoie des coordonnées géographiques.
+5. Angular affiche un marqueur sur la carte.
+
+Exemple de recherche :
+
+```text
+Café des jeux, Orléans, France
+```
+
+Si le lieu précis n’est pas trouvé, l’application pourra utiliser uniquement la ville :
+
+```text
+Orléans, France
+```
+
+Cela permet d’afficher une carte dynamique sans modifier la structure de la base de données.
+
+### Librairies prévues
+
+Pour afficher la carte interactive, nous prévoyons d’utiliser la librairie suivante :
+
+```text
+Leaflet
+```
+
+Leaflet est une librairie JavaScript permettant d’afficher des cartes interactives dans une application web.
+
+Pour le fond de carte, l’extension utilisera les tuiles OpenStreetMap.
+
+Pour le géocodage automatique des villes et lieux, l’extension utilisera le service Nominatim basé sur OpenStreetMap.
+
+Comme cette extension nécessite l’installation de packages supplémentaires, les commandes nécessaires seront placées dans un script shell exécutable nommé :
+
+```text
+extension.sh
+```
+
+Ce fichier sera placé à la racine du projet, conformément à la consigne de la question 12.
+
+### Packages nécessaires
+
+Les packages nécessaires à l’extension sont :
+- `leaflet`
+- `@types/leaflet`
+
+Les commandes prévues seront :
+
+```bash
+npm install leaflet
+npm install --save-dev @types/leaflet
+```
+
+Ces commandes seront regroupées dans le fichier `extension.sh`.
+
+### Respect de la question 12
+
+La question 12 demande que les commandes nécessaires à l’installation de packages supplémentaires soient placées dans un script shell exécutable nommé `extension.sh`.
+
+Nous respecterons cette consigne en ajoutant à la racine du projet le fichier suivant :
+
+```bash
+#!/bin/sh
+
+cd frontend
+
+npm install leaflet
+npm install --save-dev @types/leaflet
+```
+
+Ce script permettra d’installer les dépendances nécessaires à la carte interactive.
+
+### Justification de l’extension
+
+Cette extension est cohérente avec le sujet, car elle exploite directement les entités principales de l’application :
+- `Jeu`
+- `Partie`
+
+Elle ne crée pas une fonctionnalité isolée ou uniquement décorative. Elle valorise les données déjà enregistrées dans l’application.
+
+Elle permet notamment :
+- d’exploiter les parties enregistrées ;
+- d’analyser les habitudes de jeu ;
+- de visualiser les villes et lieux utilisés ;
+- d’ajouter une vraie valeur fonctionnelle au projet ;
+- de rendre l’application plus complète et plus professionnelle.
+
+L’extension transforme donc l’application en un véritable tableau de bord d’observation des pratiques ludiques.
+
+### Résultat attendu
+
+À la fin de l’implémentation, l’utilisateur connecté pourra accéder à une page `/statistiques`.
+
+Cette page affichera :
+- des cartes de statistiques générales ;
+- les principaux classements ;
+- une synthèse automatique ;
+- une carte interactive avec des marqueurs correspondant aux lieux des parties.
+
+L’extension permettra ainsi d’avoir une vision à la fois statistique et géographique de l’activité de jeu.
+
+### Limites prévues
+
+Cette extension repose sur le géocodage automatique des villes et lieux.
+
+Cela signifie que :
+- certains lieux peuvent ne pas être trouvés si leur nom est trop imprécis ;
+- la position affichée peut correspondre à la ville plutôt qu’au lieu exact ;
+- le service de géocodage dépend d’une connexion Internet ;
+- les résultats peuvent varier selon la précision des données saisies.
+
+Cependant, cette approche permet de respecter une contrainte importante du projet : ne pas modifier le backend ni l’entité `Partie`.
+
+### Améliorations possibles
+
+Plusieurs améliorations pourraient être envisagées par la suite :
+- ajouter un filtre par ville ;
+- ajouter un filtre par période ;
+- afficher les parties futures et passées différemment ;
+- ajouter des badges automatiques sur les jeux les plus joués ;
+- afficher le nombre de parties par mois ;
+- ajouter une analyse des commentaires ;
+- ajouter une comparaison entre la durée prévue d’un jeu et la durée réelle des parties ;
+- ajouter une sauvegarde locale des coordonnées géocodées pour limiter les requêtes.
+
+### Résumé de l’extension
+
+```text
+Nom de l’extension :
+Observatoire ludique cartographique
+
+Objectif :
+Analyser les parties enregistrées et visualiser leurs lieux sur une carte.
+
+Fonctionnalités principales :
+- statistiques générales ;
+- classements ;
+- synthèse automatique ;
+- carte interactive ;
+- géocodage automatique des villes et lieux ;
+- aucune modification du backend.
+
+Technologies utilisées :
+- Angular
+- Leaflet
+- OpenStreetMap
+- Nominatim
+
+Fichier d’installation des packages :
+extension.sh
 ```
