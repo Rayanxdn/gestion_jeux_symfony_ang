@@ -3,8 +3,9 @@
   padding: 32px;
   box-sizing: border-box;
   background:
-    radial-gradient(circle at top left, rgba(25, 118, 210, 0.12), transparent 32%),
-    linear-gradient(135deg, #f6f8fb 0%, #eef3f8 100%);
+    radial-gradient(circle at top left, rgba(117, 23, 51, 0.82), transparent 34%),
+    radial-gradient(circle at bottom right, rgba(101, 19, 41, 0.68), transparent 32%),
+    #000000;
 }
 
 @media (max-width: 768px) {

@@ -4,9 +4,10 @@
 
 .primary-action {
   border-radius: 999px;
-  background: #1976d2;
-  color: white;
+  background: linear-gradient(135deg, var(--primary), var(--primary-accent));
+  color: var(--text-main);
   font-weight: 800;
+  box-shadow: 0 10px 22px rgba(117, 23, 51, 0.35);
 }
 
 button {

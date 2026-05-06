@@ -4,9 +4,10 @@
 
 .primary-action {
   border-radius: 999px;
-  background: #1976d2;
-  color: white;
+  background: linear-gradient(135deg, var(--primary), var(--primary-accent));
+  color: var(--text-main);
   font-weight: 800;
+  box-shadow: 0 10px 22px rgba(117, 23, 51, 0.35);
 }
 
 .table-card {
@@ -25,7 +26,7 @@
 }
 
 th {
-  color: #607084;
+  color: var(--text-muted);
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -33,7 +34,8 @@ th {
 }
 
 td {
-  color: #172033;
+  color: var(--text-main);
+  border-bottom-color: var(--border);
 }
 
 .date-cell {
@@ -49,7 +51,8 @@ td {
   display: grid;
   place-items: center;
   border-radius: 14px;
-  background: #eef5ff;
+  background: rgba(117, 23, 51, 0.24);
+  border: 1px solid rgba(117, 23, 51, 0.5);
 }
 
 .place-cell {
@@ -58,17 +61,18 @@ td {
 }
 
 .place-cell strong {
-  color: #172033;
+  color: var(--text-main);
 }
 
 .place-cell span {
-  color: #607084;
+  color: var(--text-muted);
   font-size: 0.9rem;
 }
 
 .game-chip {
-  background: #eef5ff;
-  color: #1565c0;
+  background: rgba(117, 23, 51, 0.28);
+  color: var(--text-main);
+  border: 1px solid rgba(117, 23, 51, 0.55);
   font-weight: 700;
 }
 
@@ -82,20 +86,22 @@ td {
 .row-actions a,
 .row-actions button {
   border-radius: 999px;
+  color: var(--text-main);
   font-weight: 700;
 }
 
 .danger-button {
-  color: #be123c;
+  color: #ff9aad !important;
 }
 
 .empty-state h2 {
   margin: 0 0 8px;
-  color: #111827;
+  color: var(--text-main);
 }
 
 .empty-state p {
   margin: 0 0 18px;
+  color: var(--text-muted);
 }
 
 @keyframes fadeIn {

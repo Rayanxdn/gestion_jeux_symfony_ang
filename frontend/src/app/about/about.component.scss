@@ -20,20 +20,21 @@
   place-items: center;
   margin-bottom: 18px;
   border-radius: 18px;
-  background: #eef5ff;
+  background: rgba(117, 23, 51, 0.26);
+  border: 1px solid rgba(117, 23, 51, 0.5);
   font-size: 1.7rem;
 }
 
 .about-card h2,
 .team-card h2 {
   margin: 0 0 12px;
-  color: #111827;
+  color: var(--text-main);
   font-size: 1.35rem;
 }
 
 .about-card p {
   margin: 0 0 12px;
-  color: #607084;
+  color: var(--text-muted);
   line-height: 1.7;
 }
 
@@ -54,8 +55,9 @@
   gap: 12px;
   padding: 14px;
   border-radius: 18px;
-  background: #f8fafc;
-  color: #172033;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-main);
   font-weight: 700;
 }
 
@@ -66,8 +68,8 @@
   place-items: center;
   flex: 0 0 auto;
   border-radius: 14px;
-  background: linear-gradient(135deg, #1976d2, #42a5f5);
-  color: white;
+  background: linear-gradient(135deg, var(--primary), var(--primary-accent));
+  color: var(--text-main);
   font-weight: 800;
 }
 
