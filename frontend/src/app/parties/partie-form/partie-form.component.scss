@@ -1,0 +1,31 @@
+.form-page {
+  animation: fadeIn 0.35s ease;
+}
+
+.primary-action {
+  border-radius: 999px;
+  background: #1976d2;
+  color: white;
+  font-weight: 800;
+}
+
+button {
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+textarea {
+  resize: vertical;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

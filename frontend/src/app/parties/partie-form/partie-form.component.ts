@@ -1,15 +1,31 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Observable } from 'rxjs';
+
 import { PartieService, Partie } from '../../services/partie.service';
 import { JeuService } from '../../services/jeu.service';
-import { Observable } from 'rxjs';
+
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
 
 @Component({
   selector: 'app-partie-form',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    RouterLink,
+    MatButtonModule,
+    MatCardModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule
+  ],
   templateUrl: './partie-form.component.html',
   styleUrl: './partie-form.component.scss'
 })
@@ -42,8 +58,26 @@ export class PartieFormComponent implements OnInit {
     if (id) {
       this.isEdit = true;
       this.id = Number(id);
-      this.partieService.getPartie(this.id).subscribe(partie => this.partie = partie);
+
+      this.partieService.getPartie(this.id).subscribe(partie => {
+        this.partie = {
+          ...partie,
+          dateDebut: this.toDateTimeLocalValue(partie.dateDebut)
+        };
+      });
     }
+  }
+
+  toDateTimeLocalValue(value: string): string {
+    if (!value) {
+      return '';
+    }
+
+    const date = new Date(value);
+    const offset = date.getTimezoneOffset();
+    const localDate = new Date(date.getTime() - offset * 60 * 1000);
+
+    return localDate.toISOString().slice(0, 16);
   }
 
   goBack(): void {

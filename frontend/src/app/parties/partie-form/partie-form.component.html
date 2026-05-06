@@ -1,22 +1,92 @@
-<div>
-  <h1>{{ isEdit ? 'Modifier' : 'Ajouter' }} une partie</h1>
-  <form (ngSubmit)="onSubmit()">
-    <label>Date et heure : <input type="datetime-local" [(ngModel)]="partie.dateDebut" name="dateDebut" required /></label>
-    <label>Ville : <input [(ngModel)]="partie.ville" name="ville" required /></label>
-    <label>Nom du lieu : <input [(ngModel)]="partie.nomLieu" name="nomLieu" required /></label>
-    <label>Jeu :
+<section class="page-container form-page">
+  <div class="page-header">
+    <p class="page-kicker">Parties</p>
+    <h1 class="page-title">
+      {{ isEdit ? 'Modifier une partie' : 'Ajouter une partie' }}
+    </h1>
+    <p class="page-subtitle">
+      Renseignez les informations de la session : date, lieu, jeu joué, nombre de joueurs,
+      durée réelle et commentaire.
+    </p>
+  </div>
+
+  <mat-card class="surface-card form-card">
+    <form class="form-grid" (ngSubmit)="onSubmit()">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Date et heure</mat-label>
+        <input
+          matInput
+          type="datetime-local"
+          [(ngModel)]="partie.dateDebut"
+          name="dateDebut"
+          required
+        />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Ville</mat-label>
+        <input matInput [(ngModel)]="partie.ville" name="ville" required />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Nom du lieu</mat-label>
+        <input matInput [(ngModel)]="partie.nomLieu" name="nomLieu" required />
+      </mat-form-field>
+
       @if (jeux$ | async; as response) {
-        <select [(ngModel)]="partie.jeu" name="jeu" required>
-          @for (jeu of response['member']; track jeu.id) {
-            <option [value]="jeu['@id']">{{ jeu.nom }}</option>
-          }
-        </select>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Jeu joué</mat-label>
+          <mat-select [(ngModel)]="partie.jeu" name="jeu" required>
+            @for (jeu of response['member']; track jeu.id) {
+              <mat-option [value]="jeu['@id']">
+                {{ jeu.nom }}
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
       }
-    </label>
-    <label>Nombre de joueurs : <input type="number" [(ngModel)]="partie.nbJoueurs" name="nbJoueurs" required /></label>
-    <label>Durée (min) : <input type="number" [(ngModel)]="partie.duree" name="duree" required /></label>
-    <label>Commentaire : <textarea [(ngModel)]="partie.commentaire" name="commentaire"></textarea></label>
-    <button type="submit">{{ isEdit ? 'Modifier' : 'Ajouter' }}</button>
-    <button type="button" (click)="goBack()">Annuler</button>
-  </form>
-</div>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Nombre de joueurs</mat-label>
+        <input
+          matInput
+          type="number"
+          [(ngModel)]="partie.nbJoueurs"
+          name="nbJoueurs"
+          required
+        />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Durée en minutes</mat-label>
+        <input
+          matInput
+          type="number"
+          [(ngModel)]="partie.duree"
+          name="duree"
+          required
+        />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Commentaire</mat-label>
+        <textarea
+          matInput
+          rows="5"
+          [(ngModel)]="partie.commentaire"
+          name="commentaire"
+        ></textarea>
+      </mat-form-field>
+
+      <div class="actions-row full-width">
+        <button mat-stroked-button type="button" (click)="goBack()">
+          Annuler
+        </button>
+
+        <button mat-flat-button class="primary-action" type="submit">
+          {{ isEdit ? 'Modifier' : 'Ajouter' }}
+        </button>
+      </div>
+    </form>
+  </mat-card>
+</section>

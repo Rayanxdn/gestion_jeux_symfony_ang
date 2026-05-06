@@ -1,13 +1,85 @@
-<div>
+<section class="page-container detail-page">
   @if (partie$ | async; as partie) {
-    <h1>Partie du {{ partie.dateDebut | date:'dd/MM/yyyy HH:mm' }}</h1>
-    <p><strong>Ville :</strong> {{ partie.ville }}</p>
-    <p><strong>Lieu :</strong> {{ partie.nomLieu }}</p>
-    <p><strong>Jeu :</strong> {{ partie.jeu }}</p>
-    <p><strong>Joueurs :</strong> {{ partie.nbJoueurs }}</p>
-    <p><strong>Durée :</strong> {{ partie.duree }} min</p>
-    <p><strong>Commentaire :</strong> {{ partie.commentaire }}</p>
-    <a [routerLink]="['/parties', partie.id, 'edit']">Modifier</a>
-    <a routerLink="/parties">Retour à la liste</a>
+    <div class="page-header">
+      <p class="page-kicker">Détail de la partie</p>
+      <h1 class="page-title">
+        Partie du {{ partie.dateDebut | date:'dd/MM/yyyy' }}
+      </h1>
+      <p class="page-subtitle">
+        Consultez les informations complètes de cette session de jeu.
+      </p>
+
+      <div class="page-actions">
+        <a mat-stroked-button routerLink="/parties">
+          Retour à la liste
+        </a>
+
+        <a mat-flat-button class="primary-action" [routerLink]="['/parties', partie.id, 'edit']">
+          Modifier la partie
+        </a>
+      </div>
+    </div>
+
+    <mat-card class="surface-card detail-card">
+      <div class="detail-hero">
+        <div class="party-cover">🗓️</div>
+
+        <div>
+          <mat-chip class="game-chip">
+            {{ getJeuName(partie) }}
+          </mat-chip>
+
+          <h2>{{ partie.ville }} - {{ partie.nomLieu }}</h2>
+
+          <p>
+            Partie enregistrée le
+            <strong>{{ partie.dateDebut | date:'dd/MM/yyyy à HH:mm' }}</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="label">Ville</span>
+          <strong>{{ partie.ville }}</strong>
+        </div>
+
+        <div class="info-item">
+          <span class="label">Lieu</span>
+          <strong>{{ partie.nomLieu }}</strong>
+        </div>
+
+        <div class="info-item">
+          <span class="label">Jeu</span>
+          <strong>{{ getJeuName(partie) }}</strong>
+        </div>
+
+        <div class="info-item">
+          <span class="label">Nombre de joueurs</span>
+          <strong>{{ partie.nbJoueurs }}</strong>
+        </div>
+
+        <div class="info-item">
+          <span class="label">Durée réelle</span>
+          <strong>{{ partie.duree }} min</strong>
+        </div>
+
+        <div class="info-item">
+          <span class="label">Date et heure</span>
+          <strong>{{ partie.dateDebut | date:'dd/MM/yyyy HH:mm' }}</strong>
+        </div>
+      </div>
+
+      <div class="comment-card">
+        <span class="label">Commentaire</span>
+        <p>
+          {{ partie.commentaire || 'Aucun commentaire renseigné pour cette partie.' }}
+        </p>
+      </div>
+    </mat-card>
+  } @else {
+    <div class="surface-card empty-state">
+      <p>Chargement de la partie...</p>
+    </div>
   }
-</div>
+</section>

@@ -1,0 +1,111 @@
+.parties-page {
+  animation: fadeIn 0.35s ease;
+}
+
+.primary-action {
+  border-radius: 999px;
+  background: #1976d2;
+  color: white;
+  font-weight: 800;
+}
+
+.table-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.parties-table {
+  width: 100%;
+  background: transparent;
+}
+
+th {
+  color: #607084;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.78rem;
+}
+
+td {
+  color: #172033;
+}
+
+.date-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+}
+
+.date-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #eef5ff;
+}
+
+.place-cell {
+  display: grid;
+  gap: 4px;
+}
+
+.place-cell strong {
+  color: #172033;
+}
+
+.place-cell span {
+  color: #607084;
+  font-size: 0.9rem;
+}
+
+.game-chip {
+  background: #eef5ff;
+  color: #1565c0;
+  font-weight: 700;
+}
+
+.row-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.row-actions a,
+.row-actions button {
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.danger-button {
+  color: #be123c;
+}
+
+.empty-state h2 {
+  margin: 0 0 8px;
+  color: #111827;
+}
+
+.empty-state p {
+  margin: 0 0 18px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
