@@ -1,23 +1,117 @@
-<div>
-  <h1>{{ isEdit ? 'Modifier' : 'Ajouter' }} un jeu</h1>
-  <form (ngSubmit)="onSubmit()">
-    <label>Nom : <input [(ngModel)]="jeu.nom" name="nom" required /></label>
-    <label>Auteur : <input [(ngModel)]="jeu.auteur" name="auteur" required /></label>
-    <label>Éditeur : <input [(ngModel)]="jeu.editeur" name="editeur" required /></label>
-    <label>Année : <input type="number" [(ngModel)]="jeu.anneePublication" name="anneePublication" required /></label>
-    <label>Joueurs min : <input type="number" [(ngModel)]="jeu.nbJoueursMin" name="nbJoueursMin" required /></label>
-    <label>Joueurs max : <input type="number" [(ngModel)]="jeu.nbJoueursMax" name="nbJoueursMax" required /></label>
-    <label>Durée min : <input type="number" [(ngModel)]="jeu.dureeMin" name="dureeMin" required /></label>
-    <label>Durée max : <input type="number" [(ngModel)]="jeu.dureeMax" name="dureeMax" required /></label>
-    <label>Mécanique :
-      <select [(ngModel)]="jeu.mecanique" name="mecanique" required>
-        @for (m of mecaniques; track m) {
-          <option [value]="m">{{ m }}</option>
-        }
-      </select>
-    </label>
-    <label>Description : <textarea [(ngModel)]="jeu.description" name="description" required></textarea></label>
-    <button type="submit">{{ isEdit ? 'Modifier' : 'Ajouter' }}</button>
-    <button type="button" (click)="goBack()">Annuler</button>
-  </form>
-</div>
+<section class="page-container form-page">
+  <div class="page-header">
+    <p class="page-kicker">Administration</p>
+    <h1 class="page-title">
+      {{ isEdit ? 'Modifier un jeu' : 'Ajouter un jeu' }}
+    </h1>
+    <p class="page-subtitle">
+      Renseignez les informations principales du jeu afin de l’ajouter à la ludothèque.
+    </p>
+  </div>
+
+  <mat-card class="surface-card form-card">
+    <form class="form-grid" (ngSubmit)="onSubmit()">
+      <mat-form-field appearance="outline">
+        <mat-label>Nom</mat-label>
+        <input matInput [(ngModel)]="jeu.nom" name="nom" required />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Auteur</mat-label>
+        <input matInput [(ngModel)]="jeu.auteur" name="auteur" required />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Éditeur</mat-label>
+        <input matInput [(ngModel)]="jeu.editeur" name="editeur" required />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Année de publication</mat-label>
+        <input
+          matInput
+          type="number"
+          [(ngModel)]="jeu.anneePublication"
+          name="anneePublication"
+          required
+        />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Joueurs minimum</mat-label>
+        <input
+          matInput
+          type="number"
+          [(ngModel)]="jeu.nbJoueursMin"
+          name="nbJoueursMin"
+          required
+        />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Joueurs maximum</mat-label>
+        <input
+          matInput
+          type="number"
+          [(ngModel)]="jeu.nbJoueursMax"
+          name="nbJoueursMax"
+          required
+        />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Durée minimum en minutes</mat-label>
+        <input
+          matInput
+          type="number"
+          [(ngModel)]="jeu.dureeMin"
+          name="dureeMin"
+          required
+        />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Durée maximum en minutes</mat-label>
+        <input
+          matInput
+          type="number"
+          [(ngModel)]="jeu.dureeMax"
+          name="dureeMax"
+          required
+        />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Mécanique principale</mat-label>
+        <mat-select [(ngModel)]="jeu.mecanique" name="mecanique" required>
+          @for (m of mecaniques; track m) {
+            <mat-option [value]="m">
+              {{ m }}
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Description</mat-label>
+        <textarea
+          matInput
+          rows="5"
+          [(ngModel)]="jeu.description"
+          name="description"
+          required
+        ></textarea>
+      </mat-form-field>
+
+      <div class="actions-row full-width">
+        <button mat-stroked-button type="button" (click)="goBack()">
+          Annuler
+        </button>
+
+        <button mat-flat-button class="primary-action" type="submit">
+          {{ isEdit ? 'Modifier' : 'Ajouter' }}
+        </button>
+      </div>
+    </form>
+  </mat-card>
+</section>

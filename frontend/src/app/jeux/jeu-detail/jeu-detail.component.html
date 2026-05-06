@@ -1,14 +1,72 @@
-<div>
+<section class="page-container detail-page">
   @if (jeu$ | async; as jeu) {
-    <h1>{{ jeu.nom }}</h1>
-    <p><strong>Auteur :</strong> {{ jeu.auteur }}</p>
-    <p><strong>Éditeur :</strong> {{ jeu.editeur }}</p>
-    <p><strong>Année :</strong> {{ jeu.anneePublication }}</p>
-    <p><strong>Joueurs :</strong> {{ jeu.nbJoueursMin }} - {{ jeu.nbJoueursMax }}</p>
-    <p><strong>Durée :</strong> {{ jeu.dureeMin }} - {{ jeu.dureeMax }} min</p>
-    <p><strong>Mécanique :</strong> {{ jeu.mecanique }}</p>
-    <p><strong>Description :</strong> {{ jeu.description }}</p>
-    <a [routerLink]="['/jeux', jeu.id, 'edit']">Modifier</a>
-    <a routerLink="/jeux">Retour à la liste</a>
+    <div class="page-header">
+      <p class="page-kicker">Détail du jeu</p>
+      <h1 class="page-title">{{ jeu.nom }}</h1>
+      <p class="page-subtitle">
+        Retrouvez les informations principales du jeu : auteur, éditeur, durée,
+        nombre de joueurs et mécanique.
+      </p>
+
+      <div class="page-actions">
+        <a mat-stroked-button routerLink="/jeux">
+          Retour à la liste
+        </a>
+
+        @if (authService.isAdmin()) {
+          <a mat-flat-button class="primary-action" [routerLink]="['/jeux', jeu.id, 'edit']">
+            Modifier ce jeu
+          </a>
+        }
+      </div>
+    </div>
+
+    <mat-card class="surface-card detail-card">
+      <div class="detail-hero">
+        <div class="game-cover">🎲</div>
+
+        <div>
+          <mat-chip class="mechanic-chip">{{ jeu.mecanique }}</mat-chip>
+          <h2>{{ jeu.nom }}</h2>
+          <p>{{ jeu.description }}</p>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="label">Auteur</span>
+          <strong>{{ jeu.auteur }}</strong>
+        </div>
+
+        <div class="info-item">
+          <span class="label">Éditeur</span>
+          <strong>{{ jeu.editeur }}</strong>
+        </div>
+
+        <div class="info-item">
+          <span class="label">Année</span>
+          <strong>{{ jeu.anneePublication }}</strong>
+        </div>
+
+        <div class="info-item">
+          <span class="label">Joueurs</span>
+          <strong>{{ jeu.nbJoueursMin }} à {{ jeu.nbJoueursMax }}</strong>
+        </div>
+
+        <div class="info-item">
+          <span class="label">Durée</span>
+          <strong>{{ jeu.dureeMin }} à {{ jeu.dureeMax }} min</strong>
+        </div>
+
+        <div class="info-item">
+          <span class="label">Mécanique</span>
+          <strong>{{ jeu.mecanique }}</strong>
+        </div>
+      </div>
+    </mat-card>
+  } @else {
+    <div class="surface-card empty-state">
+      <p>Chargement du jeu...</p>
+    </div>
   }
-</div>
+</section>
