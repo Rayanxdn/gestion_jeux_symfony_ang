@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { AboutComponent } from './about/about.component';
+import { StatistiquesComponent } from './statistiques/statistiques.component';
 import { JeuxListComponent } from './jeux/jeux-list/jeux-list.component';
 import { JeuDetailComponent } from './jeux/jeu-detail/jeu-detail.component';
 import { JeuFormComponent } from './jeux/jeu-form/jeu-form.component';
@@ -15,6 +16,7 @@ export const routes: Routes = [
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
   { path: 'about', component: AboutComponent },
+  { path: 'statistiques', component: StatistiquesComponent, canActivate: [authGuard] },
 
   { path: 'jeux', component: JeuxListComponent },
   { path: 'jeux/new', component: JeuFormComponent, canActivate: [adminGuard] },

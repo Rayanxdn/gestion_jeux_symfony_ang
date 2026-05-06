@@ -1,0 +1,139 @@
+<section class="page-container stats-page">
+  <div class="page-header">
+    <p class="page-kicker">Extension</p>
+    <h1 class="page-title">Observatoire ludique cartographique</h1>
+    <p class="page-subtitle">
+      Analysez les parties enregistrées, les jeux les plus joués, les villes les plus actives
+      et visualisez les lieux de parties sur une carte interactive.
+    </p>
+  </div>
+
+  <section class="stats-grid">
+    <mat-card class="surface-card stat-card">
+      <span class="stat-icon">🎲</span>
+      <p>Jeux</p>
+      <strong>{{ totalJeux }}</strong>
+    </mat-card>
+
+    <mat-card class="surface-card stat-card">
+      <span class="stat-icon">🗓️</span>
+      <p>Parties</p>
+      <strong>{{ totalParties }}</strong>
+    </mat-card>
+
+    <mat-card class="surface-card stat-card">
+      <span class="stat-icon">⏱️</span>
+      <p>Durée moyenne</p>
+      <strong>{{ dureeMoyenne }} min</strong>
+    </mat-card>
+
+    <mat-card class="surface-card stat-card">
+      <span class="stat-icon">👥</span>
+      <p>Joueurs moyens</p>
+      <strong>{{ joueursMoyens }}</strong>
+    </mat-card>
+  </section>
+
+  <section class="highlight-grid">
+    <mat-card class="surface-card highlight-card">
+      <p class="page-kicker">Jeu favori</p>
+      <h2>{{ jeuLePlusJoue }}</h2>
+      <span>Jeu le plus joué dans les parties enregistrées.</span>
+    </mat-card>
+
+    <mat-card class="surface-card highlight-card">
+      <p class="page-kicker">Ville active</p>
+      <h2>{{ villeLaPlusActive }}</h2>
+      <span>Ville avec le plus grand nombre de parties.</span>
+    </mat-card>
+
+    <mat-card class="surface-card highlight-card">
+      <p class="page-kicker">Lieu fréquent</p>
+      <h2>{{ lieuLePlusFrequent }}</h2>
+      <span>Lieu le plus utilisé dans l’historique.</span>
+    </mat-card>
+
+    <mat-card class="surface-card highlight-card">
+      <p class="page-kicker">Mécanique</p>
+      <h2>{{ mecaniquePrincipale }}</h2>
+      <span>Mécanique la plus représentée dans la ludothèque.</span>
+    </mat-card>
+  </section>
+
+  <section class="content-grid">
+    <mat-card class="surface-card ranking-card">
+      <h2>Top jeux</h2>
+
+      @if (topJeux.length > 0) {
+        @for (item of topJeux; track item.label) {
+          <div class="ranking-row">
+            <span>{{ item.label }}</span>
+            <strong>{{ item.count }} partie(s)</strong>
+          </div>
+        }
+      } @else {
+        <p class="empty-ranking">Aucune donnée disponible.</p>
+      }
+    </mat-card>
+
+    <mat-card class="surface-card ranking-card">
+      <h2>Top villes</h2>
+
+      @if (topVilles.length > 0) {
+        @for (item of topVilles; track item.label) {
+          <div class="ranking-row">
+            <span>{{ item.label }}</span>
+            <strong>{{ item.count }} partie(s)</strong>
+          </div>
+        }
+      } @else {
+        <p class="empty-ranking">Aucune donnée disponible.</p>
+      }
+    </mat-card>
+
+    <mat-card class="surface-card ranking-card">
+      <h2>Top lieux</h2>
+
+      @if (topLieux.length > 0) {
+        @for (item of topLieux; track item.label) {
+          <div class="ranking-row">
+            <span>{{ item.label }}</span>
+            <strong>{{ item.count }} partie(s)</strong>
+          </div>
+        }
+      } @else {
+        <p class="empty-ranking">Aucune donnée disponible.</p>
+      }
+    </mat-card>
+  </section>
+
+  <mat-card class="surface-card map-card">
+    <div class="map-header">
+      <div>
+        <p class="page-kicker">Carte interactive</p>
+        <h2>Carte des lieux de parties</h2>
+        <p>
+          Les villes et lieux sont géocodés automatiquement à partir des données des parties.
+        </p>
+      </div>
+
+      <mat-chip class="map-chip">
+        {{ geocodingMessage }}
+      </mat-chip>
+    </div>
+
+    <div id="parties-map"></div>
+  </mat-card>
+
+  <mat-card class="surface-card synthesis-card">
+    <p class="page-kicker">Synthèse automatique</p>
+    <h2>Bilan de l’observatoire</h2>
+    <p>
+      L’application contient actuellement <strong>{{ totalJeux }}</strong> jeux et
+      <strong>{{ totalParties }}</strong> parties. Le jeu le plus joué est
+      <strong>{{ jeuLePlusJoue }}</strong>. Les parties se déroulent principalement à
+      <strong>{{ villeLaPlusActive }}</strong>, avec une durée moyenne de
+      <strong>{{ dureeMoyenne }} minutes</strong>.
+    </p>
+  </mat-card>
+</section>
