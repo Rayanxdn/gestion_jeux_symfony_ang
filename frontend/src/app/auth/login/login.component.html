@@ -1,25 +1,56 @@
+<section class="auth-page">
+  <mat-card class="auth-card surface-card">
+    <div class="auth-hero">
+      <div class="auth-icon">🎲</div>
+      <p class="page-kicker">Connexion</p>
+      <h1>Bon retour</h1>
+      <p>
+        Connectez-vous pour accéder aux parties, gérer vos sessions de jeu
+        et utiliser les fonctionnalités réservées aux utilisateurs.
+      </p>
+    </div>
 
-<mat-card>
-  <mat-card-header>
-    <mat-card-title>Connexion</mat-card-title>
-  </mat-card-header>
-  <mat-card-content>
-    @if (error) {
-      <mat-error>{{ error }}</mat-error>
-    }
-    <form (ngSubmit)="onSubmit()">
-      <mat-form-field appearance="outline">
-        <mat-label>Email</mat-label>
-        <input matInput type="email" [(ngModel)]="email" name="email" required />
-      </mat-form-field>
-      <br/>
-      <mat-form-field appearance="outline">
-        <mat-label>Mot de passe</mat-label>
-        <input matInput type="password" [(ngModel)]="password" name="password" required />
-      </mat-form-field>
-      <br/>
-      <button mat-raised-button color="primary" type="submit">Se connecter</button>
-    </form>
-    <p>Pas de compte ? <a routerLink="/register">S'inscrire</a></p>
-  </mat-card-content>
-</mat-card>
+    <mat-card-content>
+      @if (error) {
+        <div class="error-message">
+          {{ error }}
+        </div>
+      }
+
+      <form class="auth-form" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input
+            matInput
+            type="email"
+            [(ngModel)]="email"
+            name="email"
+            required
+            autocomplete="email"
+          />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Mot de passe</mat-label>
+          <input
+            matInput
+            type="password"
+            [(ngModel)]="password"
+            name="password"
+            required
+            autocomplete="current-password"
+          />
+        </mat-form-field>
+
+        <button mat-flat-button class="submit-btn" type="submit">
+          Se connecter
+        </button>
+      </form>
+
+      <p class="auth-switch">
+        Pas encore de compte ?
+        <a routerLink="/register">Créer un compte</a>
+      </p>
+    </mat-card-content>
+  </mat-card>
+</section>

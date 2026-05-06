@@ -12,7 +12,16 @@ import { MatSelectModule } from '@angular/material/select';
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, MatCardModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatSelectModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    RouterLink,
+    MatCardModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    MatSelectModule
+  ],
   templateUrl: './register.component.html',
   styleUrl: './register.component.scss'
 })
@@ -33,10 +42,12 @@ export class RegisterComponent {
       this.error = 'Veuillez entrer une adresse email valide';
       return;
     }
+
     if (this.password.length < 6) {
       this.error = 'Le mot de passe doit contenir au moins 6 caractères';
       return;
     }
+
     this.authService.register(this.email, this.password, [this.role]).subscribe({
       next: () => this.router.navigate(['/login']),
       error: () => this.error = 'Erreur lors de l\'inscription'

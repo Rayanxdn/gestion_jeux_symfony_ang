@@ -1,29 +1,68 @@
-<mat-card>
-  <mat-card-header>
-    <mat-card-title>Inscription</mat-card-title>
-  </mat-card-header>
-  <mat-card-content>
-    @if (error) {
-      <p style="color: red;">{{ error }}</p>
-    }
-    <form (ngSubmit)="onSubmit()">
-      <mat-form-field>
-        <mat-label>Email</mat-label>
-        <input matInput type="email" [(ngModel)]="email" name="email" required />
-      </mat-form-field>
-      <mat-form-field>
-        <mat-label>Mot de passe</mat-label>
-        <input matInput type="password" [(ngModel)]="password" name="password" required />
-      </mat-form-field>
-      <mat-form-field>
-        <mat-label>Rôle</mat-label>
-        <mat-select [(ngModel)]="role" name="role">
-          <mat-option value="ROLE_USER">Utilisateur</mat-option>
-          <mat-option value="ROLE_ADMIN">Administrateur</mat-option>
-        </mat-select>
-      </mat-form-field>
-      <button mat-raised-button color="primary" type="submit">S'inscrire</button>
-    </form>
-    <p>Déjà un compte ? <a routerLink="/login">Se connecter</a></p>
-  </mat-card-content>
-</mat-card>
+<section class="auth-page">
+  <mat-card class="auth-card surface-card">
+    <div class="auth-hero">
+      <div class="auth-icon">✨</div>
+      <p class="page-kicker">Inscription</p>
+      <h1>Créer un compte</h1>
+      <p>
+        Inscrivez-vous pour gérer vos parties et accéder aux fonctionnalités
+        liées aux utilisateurs connectés.
+      </p>
+    </div>
+
+    <mat-card-content>
+      @if (error) {
+        <div class="error-message">
+          {{ error }}
+        </div>
+      }
+
+      <form class="auth-form" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input
+            matInput
+            type="email"
+            [(ngModel)]="email"
+            name="email"
+            required
+            autocomplete="email"
+          />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Mot de passe</mat-label>
+          <input
+            matInput
+            type="password"
+            [(ngModel)]="password"
+            name="password"
+            required
+            autocomplete="new-password"
+          />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Rôle</mat-label>
+          <mat-select [(ngModel)]="role" name="role">
+            <mat-option value="ROLE_USER">Utilisateur</mat-option>
+            <mat-option value="ROLE_ADMIN">Administrateur</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <div class="role-note">
+          Le choix du rôle est disponible pour faciliter la correction du projet.
+        </div>
+
+        <button mat-flat-button class="submit-btn" type="submit">
+          S’inscrire
+        </button>
+      </form>
+
+      <p class="auth-switch">
+        Déjà un compte ?
+        <a routerLink="/login">Se connecter</a>
+      </p>
+    </mat-card-content>
+  </mat-card>
+</section>

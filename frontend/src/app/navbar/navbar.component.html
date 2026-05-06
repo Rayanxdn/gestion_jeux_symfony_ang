@@ -1,16 +1,59 @@
-<mat-toolbar color="primary">
-  <span>Gestion de Jeux de Société</span>
-  <span style="flex: 1 1 auto;"></span>
+<mat-toolbar class="navbar">
+  <a class="brand" routerLink="/jeux" aria-label="Accueil">
+    <span class="brand-icon">🎲</span>
+    <span class="brand-text">Gestion de Jeux</span>
+  </a>
 
-  <a mat-button routerLink="/jeux" routerLinkActive="active">Jeux</a>
-  <a mat-button routerLink="/about" routerLinkActive="active">À propos</a>
+  <nav class="nav-links">
+    <a
+      mat-button
+      routerLink="/jeux"
+      routerLinkActive="active-link"
+      [routerLinkActiveOptions]="{ exact: false }"
+    >
+      Jeux
+    </a>
 
-  @if (authService.isLoggedIn()) {
-    <a mat-button routerLink="/parties" routerLinkActive="active">Parties</a>
-    <span>{{ authService.currentUser()?.email }}</span>
-    <button mat-button (click)="authService.logout()">Déconnexion</button>
-  } @else {
-    <a mat-button routerLink="/login">Connexion</a>
-    <a mat-button routerLink="/register">Inscription</a>
-  }
+    @if (authService.isLoggedIn()) {
+      <a
+        mat-button
+        routerLink="/parties"
+        routerLinkActive="active-link"
+        [routerLinkActiveOptions]="{ exact: false }"
+      >
+        Parties
+      </a>
+    }
+
+    <a
+      mat-button
+      routerLink="/about"
+      routerLinkActive="active-link"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      À propos
+    </a>
+  </nav>
+
+  <span class="spacer"></span>
+
+  <div class="auth-area">
+    @if (authService.isLoggedIn()) {
+      <span class="user-chip">
+        {{ authService.currentUser()?.email }}
+      </span>
+
+      <button mat-stroked-button class="logout-btn" (click)="authService.logout()">
+        Déconnexion
+      </button>
+    } @else {
+      <a mat-button routerLink="/login" routerLinkActive="active-link">
+        Connexion
+      </a>
+
+      <a mat-flat-button class="register-btn" routerLink="/register">
+        Inscription
+      </a>
+    }
+  </div>
 </mat-toolbar>

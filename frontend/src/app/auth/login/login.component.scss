@@ -1,0 +1,80 @@
+.auth-page {
+  min-height: calc(100vh - 128px);
+  display: grid;
+  place-items: center;
+}
+
+.auth-card {
+  width: min(460px, 100%);
+  padding: 30px;
+  overflow: hidden;
+}
+
+.auth-hero {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.auth-icon {
+  width: 66px;
+  height: 66px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 16px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #1976d2, #42a5f5);
+  box-shadow: 0 14px 30px rgba(25, 118, 210, 0.25);
+  font-size: 2rem;
+}
+
+.auth-hero h1 {
+  margin: 0;
+  color: #111827;
+  font-size: 2rem;
+  letter-spacing: -0.04em;
+}
+
+.auth-hero p {
+  margin: 12px 0 0;
+  color: #607084;
+  line-height: 1.65;
+}
+
+.auth-form {
+  display: grid;
+  gap: 14px;
+}
+
+.submit-btn {
+  width: 100%;
+  height: 46px;
+  border-radius: 999px;
+  background: #1976d2;
+  color: white;
+  font-weight: 800;
+}
+
+.error-message {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff1f2;
+  color: #be123c;
+  font-weight: 700;
+}
+
+.auth-switch {
+  margin: 22px 0 0;
+  color: #607084;
+  text-align: center;
+}
+
+.auth-switch a {
+  color: #1565c0;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
