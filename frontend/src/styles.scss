@@ -269,3 +269,54 @@ a {
     padding: 20px;
   }
 }
+
+:root[data-theme='light'] .mat-mdc-card {
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='light'] .mat-mdc-text-field-wrapper {
+  background: #ffffff !important;
+}
+
+:root[data-theme='light'] .mat-mdc-form-field {
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='light'] .mat-mdc-form-field-label,
+:root[data-theme='light'] .mat-mdc-floating-label,
+:root[data-theme='light'] .mat-mdc-input-element,
+:root[data-theme='light'] .mat-mdc-select-value,
+:root[data-theme='light'] .mat-mdc-select-min-line,
+:root[data-theme='light'] .mat-mdc-select-arrow,
+:root[data-theme='light'] input,
+:root[data-theme='light'] textarea,
+:root[data-theme='light'] select {
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='light'] .mat-mdc-input-element::placeholder {
+  color: var(--text-muted) !important;
+}
+
+:root[data-theme='light'] .mdc-notched-outline__leading,
+:root[data-theme='light'] .mdc-notched-outline__notch,
+:root[data-theme='light'] .mdc-notched-outline__trailing {
+  border-color: var(--border) !important;
+}
+
+:root[data-theme='light'] .mat-mdc-form-field-focus-overlay {
+  background: rgba(109, 24, 48, 0.04) !important;
+}
+
+:root[data-theme='light'] .mat-mdc-form-field-hint,
+:root[data-theme='light'] .mat-mdc-form-field-error {
+  color: var(--text-muted) !important;
+}
+
+:root[data-theme='light'] .mat-mdc-option {
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='light'] .mat-mdc-select-panel {
+  background: #ffffff !important;
+}
