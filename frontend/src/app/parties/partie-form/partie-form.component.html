@@ -78,6 +78,12 @@
         ></textarea>
       </mat-form-field>
 
+      @if (error) {
+        <p class="form-error full-width">
+          {{ error }}
+        </p>
+      }
+
       <div class="actions-row full-width">
         <button mat-stroked-button type="button" (click)="goBack()">
           Annuler
