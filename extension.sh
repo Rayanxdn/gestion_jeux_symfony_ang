@@ -1,6 +1,0 @@
-#!/bin/sh
-
-cd frontend
-
-npm install leaflet
-npm install --save-dev @types/leaflet
