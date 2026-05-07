@@ -1,0 +1,175 @@
+.history-page {
+  padding: 28px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.hero {
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  margin-bottom: 6px;
+}
+
+.hero p {
+  opacity: 0.8;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.stat-card {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 18px;
+  border: 1px solid currentColor;
+  border-radius: 16px;
+}
+
+.stat-card span {
+  font-size: 2rem;
+}
+
+.stat-card h3 {
+  margin: 0 0 4px;
+}
+
+.stat-card p {
+  margin: 0;
+  opacity: 0.85;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: end;
+  padding: 18px;
+  border: 1px solid currentColor;
+  border-radius: 16px;
+  margin-bottom: 18px;
+}
+
+.filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 220px;
+}
+
+.filters select {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid currentColor;
+  background: Canvas;
+  color: CanvasText;
+}
+
+.filters option {
+  background: Canvas;
+  color: CanvasText;
+}
+
+.filters button {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 12px 0 22px;
+  opacity: 0.85;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.timeline {
+  position: relative;
+  border-left: 3px solid currentColor;
+  padding-left: 24px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.timeline-marker {
+  position: absolute;
+  left: -33px;
+  top: 20px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 3px solid currentColor;
+}
+
+.content {
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px solid currentColor;
+}
+
+.top-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: start;
+}
+
+.top-line h2 {
+  margin: 0;
+}
+
+.duration-badge {
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-size: 0.85rem;
+}
+
+.date {
+  opacity: 0.85;
+}
+
+.commentaire {
+  font-style: italic;
+  opacity: 0.85;
+}
+
+.short .timeline-marker,
+.short .duration-badge,
+.dot.short {
+  background: #3abf69;
+}
+
+.medium .timeline-marker,
+.medium .duration-badge,
+.dot.medium {
+  background: #f3c74c;
+  color: #111;
+}
+
+.long .timeline-marker,
+.long .duration-badge,
+.dot.long {
+  background: #e85d5d;
+}

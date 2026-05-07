@@ -293,9 +293,7 @@ Aucun package supplémentaire n’est nécessaire pour cette extension.
 
 Elle utilise uniquement Angular, CSS et `localStorage`. Le fichier `extension.sh` n’a donc pas besoin d’être modifié pour cette deuxième extension.
 
-## Question 11
-
-### Extension 1 : Système de recommandations de jeux
+### Extension 3 : Système de recommandations de jeux
 
 Ajout d’une page `/recommendations` permettant de recommander automatiquement des jeux selon plusieurs critères :
 
@@ -315,4 +313,21 @@ Cette extension ajoute :
 
 ```bash
 ng generate component recommendations --standalone
+```
+
+### Extension 4 : Historique chronologique des parties
+
+Ajout d’une page `/history` affichant les parties sous forme de timeline chronologique.
+
+Cette extension permet :
+
+- de visualiser les parties par date ;
+- de filtrer les parties par jeu et par ville ;
+- de différencier les parties selon leur durée ;
+- d’afficher des statistiques comme la semaine la plus active et le jeu le plus joué du mois.
+
+### Commandes Angular utilisées
+
+```bash
+ng generate component history --standalone
 ```

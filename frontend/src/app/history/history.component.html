@@ -1,0 +1,84 @@
+<div class="history-page">
+  <header class="hero">
+    <div>
+      <h1>Historique des parties</h1>
+      <p>Visualisation chronologique des parties jouées avec filtres et statistiques.</p>
+    </div>
+  </header>
+
+  <section class="stats">
+    <article class="stat-card">
+      <span>🔥</span>
+      <div>
+        <h3>Semaine la plus active</h3>
+        <p>{{ semainePlusActive }}</p>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <span>🏆</span>
+      <div>
+        <h3>Jeu le plus joué ce mois</h3>
+        <p>{{ jeuLePlusJoueCeMois }}</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="filters">
+    <label>
+      Filtrer par jeu
+      <select [(ngModel)]="jeuSelectionne" (change)="filtrer()">
+        <option value="">Tous les jeux</option>
+        @for (jeu of jeux; track jeu) {
+          <option [value]="jeu">{{ jeu }}</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      Filtrer par ville
+      <select [(ngModel)]="villeSelectionnee" (change)="filtrer()">
+        <option value="">Toutes les villes</option>
+        @for (ville of villes; track ville) {
+          <option [value]="ville">{{ ville }}</option>
+        }
+      </select>
+    </label>
+
+    <button type="button" (click)="reset()">Réinitialiser</button>
+  </section>
+
+  <section class="legend">
+    <span class="dot short"></span> Partie courte
+    <span class="dot medium"></span> Partie moyenne
+    <span class="dot long"></span> Partie longue
+  </section>
+
+  <section class="timeline">
+    @if (partiesFiltrees.length > 0) {
+      @for (partie of partiesFiltrees; track partie.id) {
+        <article class="timeline-item" [class]="classeDuree(partie)">
+          <div class="timeline-marker"></div>
+
+          <div class="content">
+            <div class="top-line">
+              <h2>{{ nomJeu(partie) }}</h2>
+              <span class="duration-badge">{{ libelleDuree(partie) }}</span>
+            </div>
+
+            <p class="date">🗓️ {{ partie.dateDebut | date:'dd/MM/yyyy HH:mm' }}</p>
+            <p>📍 {{ partie.ville }} - {{ partie.nomLieu }}</p>
+            <p>👥 {{ partie.nbJoueurs }} joueurs</p>
+            <p>⏱️ {{ partie.duree }} minutes</p>
+
+            @if (partie.commentaire) {
+              <p class="commentaire">“{{ partie.commentaire }}”</p>
+            }
+          </div>
+        </article>
+      }
+    } @else {
+      <p>Aucune partie ne correspond aux filtres.</p>
+    }
+  </section>
+</div>
