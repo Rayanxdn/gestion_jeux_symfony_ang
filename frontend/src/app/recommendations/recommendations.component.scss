@@ -1,0 +1,168 @@
+
+.recommendations-page {
+
+  padding: 28px;
+
+  max-width: 1200px;
+
+  margin: 0 auto;
+
+}
+
+.recommendations-page h1 {
+
+  margin-bottom: 8px;
+
+}
+
+.recommendations-page > p {
+
+  opacity: 0.8;
+
+  margin-bottom: 24px;
+
+}
+
+.filters {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 16px;
+
+  align-items: end;
+
+  padding: 20px;
+
+  border-radius: 14px;
+
+  border: 1px solid currentColor;
+
+  margin-bottom: 28px;
+
+}
+
+.filters label {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 6px;
+
+  min-width: 190px;
+
+  font-weight: 500;
+
+}
+
+.filters input,
+
+.filters select {
+
+  padding: 10px 12px;
+
+  border-radius: 10px;
+
+  border: 1px solid currentColor;
+
+  font-size: 0.95rem;
+
+  background: transparent;
+
+  color: inherit;
+
+}
+
+.filters option {
+
+  background: inherit;
+
+  color: inherit;
+
+}
+
+.filters input:focus,
+
+.filters select:focus {
+
+  outline: none;
+
+  border-color: #888;
+
+}
+
+.filters button {
+
+  padding: 10px 16px;
+
+  border-radius: 10px;
+
+  border: 1px solid currentColor;
+
+  cursor: pointer;
+
+  font-weight: 600;
+
+  background: transparent;
+
+  color: inherit;
+
+}
+
+.filters button:hover {
+
+  opacity: 0.8;
+
+}
+
+.results {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+
+  gap: 16px;
+
+}
+
+.card {
+
+  padding: 16px;
+
+  border-radius: 14px;
+
+  border: 1px solid currentColor;
+
+}
+
+.card h3 {
+
+  margin-top: 0;
+
+}
+
+.card p {
+
+  opacity: 0.9;
+
+}
+
+.card a {
+
+  font-weight: 600;
+
+  color: inherit;
+
+}
+
+
+.filters select option {
+
+  background-color: #1a1a1a;
+
+  color: #ffffff;
+
+}
+

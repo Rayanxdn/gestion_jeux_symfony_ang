@@ -11,15 +11,15 @@
 
 ### Propriétés de l'entité Partie
 
-| Nom de la propriété | Type | Description |
-|---|---|---|
-| `dateDebut` | `DateTime` | Date et heure de début de la partie |
-| `ville` | `string` | Ville où se déroule la partie |
-| `nomLieu` | `string` | Nom du lieu précis (ex: salle, café...) |
-| `jeu` | `Jeu` | Référence au jeu joué (relation ManyToOne) |
-| `nbJoueurs` | `int` | Nombre de joueurs ayant participé |
-| `duree` | `int` | Durée effective de la partie en minutes |
-| `commentaire` | `string` | Commentaire textuel sur la partie |
+| Nom de la propriété | Type       | Description                                |
+| ------------------- | ---------- | ------------------------------------------ |
+| `dateDebut`         | `DateTime` | Date et heure de début de la partie        |
+| `ville`             | `string`   | Ville où se déroule la partie              |
+| `nomLieu`           | `string`   | Nom du lieu précis (ex: salle, café...)    |
+| `jeu`               | `Jeu`      | Référence au jeu joué (relation ManyToOne) |
+| `nbJoueurs`         | `int`      | Nombre de joueurs ayant participé          |
+| `duree`             | `int`      | Durée effective de la partie en minutes    |
+| `commentaire`       | `string`   | Commentaire textuel sur la partie          |
 
 > Le lieu est représenté par deux propriétés : `ville` (string) et `nomLieu` (string).
 
@@ -31,10 +31,10 @@ Aucune commande Symfony ou Angular pour cette question.
 
 ### Points d'entrée de l'API
 
-| Ressource | Endpoint |
-|---|---|
-| Jeux | `/api/jeus` |
-| Parties | `/api/parties` |
+| Ressource | Endpoint       |
+| --------- | -------------- |
+| Jeux      | `/api/jeus`    |
+| Parties   | `/api/parties` |
 
 ### Commandes Symfony utilisées
 
@@ -78,6 +78,7 @@ ng serve --host 0.0.0.0
 ### Services Angular
 
 Deux services créés pour communiquer avec le backend :
+
 - `JeuService` : gestion des jeux (`/api/jeus`)
 - `PartieService` : gestion des parties (`/api/parties`)
 
@@ -93,6 +94,7 @@ ng generate service services/partie
 ### Composants Angular pour la gestion des jeux
 
 Trois composants standalone créés :
+
 - `JeuxListComponent` : affiche la liste de tous les jeux avec les actions Voir, Modifier, Supprimer (`/jeux`)
 - `JeuDetailComponent` : affiche le détail d'un jeu spécifique (`/jeux/:id`)
 - `JeuFormComponent` : formulaire pour ajouter ou modifier un jeu (`/jeux/new` et `/jeux/:id/edit`)
@@ -110,6 +112,7 @@ ng generate component jeux/jeu-form --standalone
 ### Composants Angular pour la gestion des parties
 
 Trois composants standalone créés :
+
 - `PartiesListComponent` : affiche la liste de toutes les parties avec les actions Voir, Modifier, Supprimer (`/parties`)
 - `PartieDetailComponent` : affiche le détail d'une partie spécifique (`/parties/:id`)
 - `PartieFormComponent` : formulaire pour ajouter ou modifier une partie (`/parties/new` et `/parties/:id/edit`)
@@ -127,6 +130,7 @@ ng generate component parties/partie-form --standalone
 ### Barre de navigation et Material Design
 
 Ajout d'une barre de navigation avec Angular Material (`mat-toolbar`, `mat-button`) contenant les liens vers :
+
 - `/jeux` : liste des jeux
 - `/parties` : liste des parties
 - `/about` : à propos
@@ -143,6 +147,7 @@ ng generate component navbar --standalone
 ### Système d'authentification JWT
 
 Mise en place d'un système d'authentification complet :
+
 - Inscription avec choix du rôle (`ROLE_USER` ou `ROLE_ADMIN`)
 - Connexion avec génération d'un token JWT
 - Déconnexion avec suppression du token
@@ -218,6 +223,7 @@ L’objectif de cette extension est d’ajouter une page de statistiques permett
 ```
 
 Cette extension permet notamment d’afficher :
+
 - le nombre total de jeux ;
 - le nombre total de parties ;
 - la durée moyenne des parties ;
@@ -273,6 +279,7 @@ Un bouton est ajouté dans la barre de navigation pour basculer entre les deux t
 Le choix du thème est sauvegardé dans le navigateur avec `localStorage`. Ainsi, lorsqu’un utilisateur choisit un thème et recharge la page, l’application conserve son choix.
 
 Cette extension concerne uniquement le frontend. Elle ne modifie pas le backend, la base de données, les jeux, les parties ou les règles de sécurité. Elle repose principalement sur :
+
 - un service Angular de gestion du thème ;
 - des variables CSS ;
 - l’attribut `data-theme` appliqué à la page ;
@@ -285,3 +292,27 @@ Cette extension améliore l’expérience utilisateur, l’accessibilité visuel
 Aucun package supplémentaire n’est nécessaire pour cette extension.
 
 Elle utilise uniquement Angular, CSS et `localStorage`. Le fichier `extension.sh` n’a donc pas besoin d’être modifié pour cette deuxième extension.
+
+## Question 11
+
+### Extension 1 : Système de recommandations de jeux
+
+Ajout d’une page `/recommendations` permettant de recommander automatiquement des jeux selon plusieurs critères :
+
+- nombre de joueurs ;
+- durée maximale ;
+- mécanique de jeu.
+
+L’utilisateur peut filtrer les jeux enregistrés dans la base afin d’obtenir une sélection adaptée à ses besoins.
+
+Cette extension ajoute :
+
+- une interface de filtrage dynamique ;
+- des cartes de recommandations ;
+- une recherche basée sur les données des jeux enregistrés.
+
+### Commandes Angular utilisées
+
+```bash
+ng generate component recommendations --standalone
+```

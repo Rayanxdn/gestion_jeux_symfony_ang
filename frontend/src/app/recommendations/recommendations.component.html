@@ -1,0 +1,48 @@
+<div class="recommendations-page">
+  <h1>Quel jeu choisir ?</h1>
+  <p>Cette extension recommande des jeux selon le nombre de joueurs, la durée souhaitée et la mécanique préférée.</p>
+
+  <div class="filters">
+    <label>
+      Nombre de joueurs :
+      <input type="number" [(ngModel)]="nbJoueurs" min="1">
+    </label>
+
+    <label>
+      Durée maximale :
+      <input type="number" [(ngModel)]="dureeMax" min="1">
+    </label>
+
+    <label>
+      Mécanique :
+      <select [(ngModel)]="mecanique">
+        <option value="">Toutes</option>
+        @for (m of mecaniques; track m) {
+          <option [value]="m">{{ m }}</option>
+        }
+      </select>
+    </label>
+
+    <button type="button" (click)="filtrer()">Recommander</button>
+    <button type="button" (click)="reset()">Réinitialiser</button>
+  </div>
+
+  <h2>Jeux recommandés</h2>
+
+  @if (jeuxFiltres.length > 0) {
+    <div class="results">
+      @for (jeu of jeuxFiltres; track jeu.id) {
+        <div class="card">
+          <h3>{{ jeu.nom }}</h3>
+          <p><strong>Joueurs :</strong> {{ jeu.nbJoueursMin }} à {{ jeu.nbJoueursMax }}</p>
+          <p><strong>Durée :</strong> {{ jeu.dureeMin }} à {{ jeu.dureeMax }} min</p>
+          <p><strong>Mécanique :</strong> {{ jeu.mecanique }}</p>
+          <p>{{ jeu.description }}</p>
+          <a [routerLink]="['/jeux', jeu.id]">Voir le détail</a>
+        </div>
+      }
+    </div>
+  } @else {
+    <p>Aucun jeu ne correspond aux critères.</p>
+  }
+</div>
