@@ -207,204 +207,44 @@ php bin/console doctrine:fixtures:load --no-interaction
 
 ## Question 11
 
-### Extension proposée : Observatoire ludique cartographique
+### Extension 1 : Observatoire ludique cartographique
 
-Pour la question 11, nous avons choisi de concevoir une extension intitulée **Observatoire ludique cartographique**.
+La première extension ajoutée au projet est un **observatoire ludique cartographique**.
 
-L’objectif de cette extension est de transformer l’application en un outil d’analyse des parties de jeux de société. Jusqu’à la question 10, l’application permet principalement de gérer des jeux, d’enregistrer des parties, de gérer l’authentification et de contrôler les droits d’accès selon les rôles.
-
-Avec cette extension, l’application ne se limite plus seulement à stocker et afficher des données. Elle permet aussi de les exploiter afin de mieux comprendre les habitudes de jeu du groupe.
-
-L’extension ajoute une nouvelle page côté frontend :
+L’objectif de cette extension est d’ajouter une page de statistiques permettant d’analyser les jeux et les parties enregistrés dans l’application. Cette page est accessible depuis le frontend via la route :
 
 ```text
 /statistiques
 ```
 
-Cette page a pour objectif de regrouper :
-- des statistiques générales sur les jeux et les parties ;
-- des classements automatiques ;
-- une synthèse automatique des habitudes de jeu ;
-- une carte interactive permettant de visualiser géographiquement les lieux où les parties ont été jouées.
+Cette extension permet notamment d’afficher :
+- le nombre total de jeux ;
+- le nombre total de parties ;
+- la durée moyenne des parties ;
+- le nombre moyen de joueurs ;
+- le jeu le plus joué ;
+- la ville la plus active ;
+- le lieu le plus fréquent ;
+- des classements des jeux, villes et lieux les plus utilisés.
 
-### Objectifs de l’extension
+L’extension ajoute également une carte interactive. Cette carte permet de visualiser les villes et lieux dans lesquels les parties ont été jouées. Les données utilisées proviennent directement des champs déjà présents dans l’entité `Partie`, notamment `ville` et `nomLieu`.
 
-Cette extension doit permettre de répondre automatiquement à plusieurs questions à partir des données déjà enregistrées dans l’application :
+Pour afficher la carte, nous avons utilisé **Leaflet** avec OpenStreetMap. Les lieux sont géocodés automatiquement à partir des informations saisies dans les parties. Cette solution permet d’ajouter une vraie visualisation géographique sans modifier le backend et sans ajouter de champs `latitude` ou `longitude` à l’entité `Partie`.
 
-- Combien de jeux sont disponibles dans la ludothèque ?
-- Combien de parties ont été enregistrées ?
-- Quelle est la durée moyenne des parties ?
-- Combien de joueurs participent en moyenne à une partie ?
-- Quel est le jeu le plus joué ?
-- Quelle est la ville la plus active ?
-- Quel est le lieu le plus fréquent ?
-- Quelles sont les villes où le groupe joue le plus ?
-- Quels sont les lieux les plus utilisés ?
-- Où se situent géographiquement les lieux de parties ?
+Cette extension rend l’application plus complète, car elle ne sert plus uniquement à gérer des jeux et des parties : elle permet aussi d’exploiter les données enregistrées et d’obtenir une vision globale des habitudes de jeu.
 
-L’extension permet donc d’obtenir une vision globale des pratiques de jeu du groupe.
+### Packages utilisés pour l’extension 1
 
-### Données utilisées
-
-L’extension repose uniquement sur les données déjà présentes dans l’application. Elle ne nécessite pas de modification de l’entité `Partie` ni de l’entité `Jeu`.
-
-Elle utilise principalement l’entité `Partie`.
-
-| Propriété | Utilisation dans l’extension |
-|---|---|
-| `dateDebut` | Permet d’identifier la date de la partie |
-| `ville` | Permet d’analyser les villes les plus actives et de placer les marqueurs sur la carte |
-| `nomLieu` | Permet d’analyser les lieux les plus fréquents |
-| `jeu` | Permet de déterminer les jeux les plus joués |
-| `nbJoueurs` | Permet de calculer le nombre moyen de joueurs |
-| `duree` | Permet de calculer la durée moyenne des parties |
-| `commentaire` | Peut être utilisé pour enrichir l’analyse des parties |
-
-Elle utilise également l’entité `Jeu`.
-
-| Propriété | Utilisation dans l’extension |
-|---|---|
-| `nom` | Permet d’afficher le nom du jeu dans les classements |
-| `mecanique` | Permet d’identifier les mécaniques les plus représentées |
-| `dureeMin` / `dureeMax` | Peuvent être comparées avec la durée réelle des parties |
-| `nbJoueursMin` / `nbJoueursMax` | Peuvent être comparés avec le nombre réel de joueurs |
-
-Les données seront récupérées côté Angular grâce aux services déjà existants :
-- `JeuService`
-- `PartieService`
-
-### Statistiques générales prévues
-
-La page d’observatoire affichera plusieurs cartes statistiques.
-
-Les indicateurs prévus sont les suivants :
-
-| Statistique | Description |
-|---|---|
-| Nombre total de jeux | Nombre de jeux enregistrés dans la ludothèque |
-| Nombre total de parties | Nombre de parties enregistrées |
-| Durée moyenne | Moyenne des durées réelles des parties |
-| Nombre moyen de joueurs | Moyenne du nombre de joueurs par partie |
-| Jeu le plus joué | Jeu associé au plus grand nombre de parties |
-| Ville la plus active | Ville dans laquelle le plus de parties ont été jouées |
-| Lieu le plus fréquent | Lieu précis le plus utilisé |
-| Mécanique principale | Mécanique la plus représentée dans les jeux |
-
-Ces statistiques permettent d’avoir une vue rapide de l’activité globale de l’application.
-
-### Classements prévus
-
-L’extension proposera également des classements automatiques.
-
-Les classements prévus sont :
-- top 5 des jeux les plus joués ;
-- top 5 des villes les plus actives ;
-- top 5 des lieux les plus fréquents.
-
-Exemple de classement attendu :
+Cette extension nécessite les packages suivants :
 
 ```text
-Top jeux :
-1. Catan — 12 parties
-2. Azul — 8 parties
-3. Dixit — 6 parties
+leaflet
+@types/leaflet
 ```
 
-Ces classements permettent de visualiser rapidement les éléments les plus importants de l’historique des parties.
+Les commandes d’installation sont placées dans le fichier `extension.sh`, situé à la racine du projet, conformément à la consigne de la question 12.
 
-### Carte interactive des lieux de parties
-
-Une partie importante de l’extension est l’ajout d’une vraie carte interactive.
-
-Cette carte permettra d’afficher les lieux de parties à partir des champs déjà présents dans l’entité `Partie` :
-- `ville`
-- `nomLieu`
-
-Exemple :
-
-```text
-Ville : Orléans
-Nom du lieu : Café des jeux
-```
-
-L’objectif est de placer automatiquement un marqueur sur la carte pour représenter les villes ou lieux dans lesquels des parties ont été jouées.
-
-Chaque marqueur affichera des informations utiles, par exemple :
-- le nom du lieu ;
-- la ville ;
-- le nombre de parties jouées à cet endroit ;
-- la durée moyenne des parties dans ce lieu ;
-- les jeux joués dans ce lieu.
-
-### Choix technique pour la carte
-
-Nous ne souhaitons pas modifier le backend pour ajouter des propriétés comme `latitude` ou `longitude` à l’entité `Partie`.
-
-L’extension utilisera donc un système de géocodage automatique côté frontend.
-
-Le principe est le suivant :
-1. Angular récupère les parties depuis l’API.
-2. Pour chaque lieu unique, Angular construit une recherche à partir de `nomLieu` et `ville`.
-3. Le lieu est envoyé à un service de géocodage.
-4. Le service renvoie des coordonnées géographiques.
-5. Angular affiche un marqueur sur la carte.
-
-Exemple de recherche :
-
-```text
-Café des jeux, Orléans, France
-```
-
-Si le lieu précis n’est pas trouvé, l’application pourra utiliser uniquement la ville :
-
-```text
-Orléans, France
-```
-
-Cela permet d’afficher une carte dynamique sans modifier la structure de la base de données.
-
-### Librairies prévues
-
-Pour afficher la carte interactive, nous prévoyons d’utiliser la librairie suivante :
-
-```text
-Leaflet
-```
-
-Leaflet est une librairie JavaScript permettant d’afficher des cartes interactives dans une application web.
-
-Pour le fond de carte, l’extension utilisera les tuiles OpenStreetMap.
-
-Pour le géocodage automatique des villes et lieux, l’extension utilisera le service Nominatim basé sur OpenStreetMap.
-
-Comme cette extension nécessite l’installation de packages supplémentaires, les commandes nécessaires seront placées dans un script shell exécutable nommé :
-
-```text
-extension.sh
-```
-
-Ce fichier sera placé à la racine du projet, conformément à la consigne de la question 12.
-
-### Packages nécessaires
-
-Les packages nécessaires à l’extension sont :
-- `leaflet`
-- `@types/leaflet`
-
-Les commandes prévues seront :
-
-```bash
-npm install leaflet
-npm install --save-dev @types/leaflet
-```
-
-Ces commandes seront regroupées dans le fichier `extension.sh`.
-
-### Respect de la question 12
-
-La question 12 demande que les commandes nécessaires à l’installation de packages supplémentaires soient placées dans un script shell exécutable nommé `extension.sh`.
-
-Nous respecterons cette consigne en ajoutant à la racine du projet le fichier suivant :
+Contenu du script :
 
 ```bash
 #!/bin/sh
@@ -415,286 +255,33 @@ npm install leaflet
 npm install --save-dev @types/leaflet
 ```
 
-Ce script permettra d’installer les dépendances nécessaires à la carte interactive.
-
-### Justification de l’extension
-
-Cette extension est cohérente avec le sujet, car elle exploite directement les entités principales de l’application :
-- `Jeu`
-- `Partie`
-
-Elle ne crée pas une fonctionnalité isolée ou uniquement décorative. Elle valorise les données déjà enregistrées dans l’application.
-
-Elle permet notamment :
-- d’exploiter les parties enregistrées ;
-- d’analyser les habitudes de jeu ;
-- de visualiser les villes et lieux utilisés ;
-- d’ajouter une vraie valeur fonctionnelle au projet ;
-- de rendre l’application plus complète et plus professionnelle.
-
-L’extension transforme donc l’application en un véritable tableau de bord d’observation des pratiques ludiques.
-
-### Résultat attendu
-
-À la fin de l’implémentation, l’utilisateur connecté pourra accéder à une page `/statistiques`.
-
-Cette page affichera :
-- des cartes de statistiques générales ;
-- les principaux classements ;
-- une synthèse automatique ;
-- une carte interactive avec des marqueurs correspondant aux lieux des parties.
-
-L’extension permettra ainsi d’avoir une vision à la fois statistique et géographique de l’activité de jeu.
-
-### Limites prévues
-
-Cette extension repose sur le géocodage automatique des villes et lieux.
-
-Cela signifie que :
-- certains lieux peuvent ne pas être trouvés si leur nom est trop imprécis ;
-- la position affichée peut correspondre à la ville plutôt qu’au lieu exact ;
-- le service de géocodage dépend d’une connexion Internet ;
-- les résultats peuvent varier selon la précision des données saisies.
-
-Cependant, cette approche permet de respecter une contrainte importante du projet : ne pas modifier le backend ni l’entité `Partie`.
-
-### Améliorations possibles
-
-Plusieurs améliorations pourraient être envisagées par la suite :
-- ajouter un filtre par ville ;
-- ajouter un filtre par période ;
-- afficher les parties futures et passées différemment ;
-- ajouter des badges automatiques sur les jeux les plus joués ;
-- afficher le nombre de parties par mois ;
-- ajouter une analyse des commentaires ;
-- ajouter une comparaison entre la durée prévue d’un jeu et la durée réelle des parties ;
-- ajouter une sauvegarde locale des coordonnées géocodées pour limiter les requêtes.
-
-### Résumé de l’extension
-
-```text
-Nom de l’extension :
-Observatoire ludique cartographique
-
-Objectif :
-Analyser les parties enregistrées et visualiser leurs lieux sur une carte.
-
-Fonctionnalités principales :
-- statistiques générales ;
-- classements ;
-- synthèse automatique ;
-- carte interactive ;
-- géocodage automatique des villes et lieux ;
-- aucune modification du backend.
-
-Technologies utilisées :
-- Angular
-- Leaflet
-- OpenStreetMap
-- Nominatim
-
-Fichier d’installation des packages :
-extension.sh
-```
-
 ---
 
 ### Extension 2 : Mode jour / mode nuit
 
-Nous avons également conçu une deuxième extension intitulée **Mode jour / mode nuit**.
+La deuxième extension ajoutée est un **mode jour / mode nuit**.
 
-L’objectif de cette extension est d’améliorer le confort visuel et l’expérience utilisateur de l’application en permettant à l’utilisateur de choisir entre deux thèmes d’affichage.
+Le frontend actuel correspond au mode nuit, avec une identité visuelle sombre basée sur le noir et le grenat. L’extension ajoute un mode jour plus clair, afin d’améliorer le confort de lecture et de permettre à l’utilisateur de choisir l’affichage qu’il préfère.
 
-Le thème actuel de l’application correspond au **mode nuit**. Il repose sur une identité visuelle sombre avec des couleurs grenat et noir, ce qui donne une ambiance cohérente avec l’univers des jeux de société.
-
-L’extension ajoute un **mode jour**, plus clair, afin de rendre l’interface plus lisible pour les utilisateurs qui préfèrent une ambiance visuelle moins sombre.
-
-Cette extension permet donc à l’utilisateur de basculer entre :
-
-- un mode nuit, sombre, basé sur la palette grenat/noir ;
-- un mode jour, plus clair, tout en conservant les couleurs principales de l’application.
-
-### Objectifs de l’extension
-
-Cette extension a plusieurs objectifs :
-
-- améliorer le confort de lecture ;
-- proposer une interface plus accessible ;
-- permettre à l’utilisateur de personnaliser l’affichage ;
-- conserver l’identité visuelle du projet ;
-- rendre le frontend plus professionnel.
-
-Le mode jour/nuit permet aussi de montrer que l’interface n’est pas figée et que l’application peut s’adapter aux préférences de l’utilisateur.
-
-### Fonctionnement prévu
-
-Un bouton est ajouté dans la barre de navigation.
-
-Ce bouton permet de basculer entre les deux thèmes :
+Un bouton est ajouté dans la barre de navigation pour basculer entre les deux thèmes :
 
 ```text
 ☀️ Mode jour
 🌙 Mode nuit
 ```
 
-Lorsque l’utilisateur clique sur le bouton, l’application change dynamiquement de thème.
+Le choix du thème est sauvegardé dans le navigateur avec `localStorage`. Ainsi, lorsqu’un utilisateur choisit un thème et recharge la page, l’application conserve son choix.
 
-Le choix de l’utilisateur est sauvegardé dans le navigateur grâce au `localStorage`.
+Cette extension concerne uniquement le frontend. Elle ne modifie pas le backend, la base de données, les jeux, les parties ou les règles de sécurité. Elle repose principalement sur :
+- un service Angular de gestion du thème ;
+- des variables CSS ;
+- l’attribut `data-theme` appliqué à la page ;
+- le stockage du choix utilisateur dans `localStorage`.
 
-Ainsi, si l’utilisateur choisit le mode jour puis recharge la page, l’application reste en mode jour. De la même manière, s’il choisit le mode nuit, ce choix est conservé.
+Cette extension améliore l’expérience utilisateur, l’accessibilité visuelle et la personnalisation de l’interface.
 
-### Choix technique
+### Packages utilisés pour l’extension 2
 
-L’extension repose sur l’utilisation de variables CSS.
+Aucun package supplémentaire n’est nécessaire pour cette extension.
 
-Le thème nuit est défini comme thème par défaut avec les couleurs actuelles du projet :
-
-```text
-noir
-grenat
-bordeaux
-texte clair
-cartes sombres
-```
-
-Le thème jour est défini avec des couleurs plus claires :
-
-```text
-fond clair
-cartes blanches ou rosées
-texte sombre
-grenat conservé comme couleur principale
-```
-
-Techniquement, Angular change un attribut sur l’élément HTML principal :
-
-```html
-<html data-theme="dark">
-```
-
-ou :
-
-```html
-<html data-theme="light">
-```
-
-Les styles CSS utilisent ensuite cet attribut pour appliquer les bonnes couleurs.
-
-### Données utilisées
-
-Cette extension ne nécessite aucune nouvelle donnée métier.
-
-Elle ne modifie pas :
-
-- les jeux ;
-- les parties ;
-- les utilisateurs ;
-- les rôles ;
-- le backend ;
-- la base de données.
-
-Elle concerne uniquement l’interface utilisateur.
-
-### Fichiers concernés
-
-Les principaux fichiers concernés par cette extension sont :
-
-```text
-frontend/src/app/services/theme.service.ts
-frontend/src/app/navbar/navbar.component.ts
-frontend/src/app/navbar/navbar.component.html
-frontend/src/app/navbar/navbar.component.scss
-frontend/src/app/app.component.scss
-frontend/src/styles.scss
-```
-
-### Packages supplémentaires
-
-Cette extension ne nécessite pas l’installation de package supplémentaire.
-
-Elle utilise uniquement :
-
-- Angular ;
-- les variables CSS ;
-- le `localStorage`.
-
-Par conséquent, aucune commande supplémentaire n’est ajoutée dans `extension.sh` pour cette extension.
-
-Le fichier `extension.sh` reste uniquement utilisé pour les dépendances nécessaires à l’extension cartographique, notamment Leaflet.
-
-### Justification de l’extension
-
-Cette extension est pertinente car elle améliore directement l’expérience utilisateur.
-
-Elle apporte une fonctionnalité visible sur l’ensemble de l’application et pas seulement sur une page précise.
-
-Elle permet également de rendre l’application plus agréable à utiliser selon les préférences de chacun.
-
-Le mode nuit conserve l’ambiance sombre et grenat choisie pour le projet. Le mode jour apporte une alternative plus claire, plus lisible et plus confortable.
-
-Cette extension améliore donc :
-
-- l’ergonomie ;
-- l’accessibilité ;
-- la personnalisation ;
-- la qualité visuelle du frontend.
-
-### Résultat attendu
-
-À la fin de l’implémentation, l’utilisateur peut cliquer sur un bouton dans la navbar pour changer de thème.
-
-Le thème est appliqué à l’ensemble de l’application :
-
-- page des jeux ;
-- page des parties ;
-- formulaires ;
-- page à propos ;
-- page statistiques ;
-- navbar ;
-- cartes ;
-- tableaux.
-
-Le choix du thème est conservé même après rechargement de la page.
-
-### Limites
-
-Cette extension ne change pas le fonctionnement métier de l’application.
-
-Elle ne modifie pas les données ni les règles de sécurité.
-
-Son objectif est principalement lié à l’interface utilisateur et au confort visuel.
-
-### Améliorations possibles
-
-Plusieurs améliorations pourraient être ajoutées par la suite :
-
-- détecter automatiquement le thème préféré du système ;
-- ajouter une animation de transition entre les deux thèmes ;
-- proposer plusieurs palettes de couleurs ;
-- permettre à l’utilisateur de choisir une couleur principale ;
-- adapter plus finement certains composants Angular Material au thème choisi.
-
-### Résumé de l’extension
-
-```text
-Nom de l’extension :
-Mode jour / mode nuit
-
-Objectif :
-Permettre à l’utilisateur de choisir entre une interface sombre et une interface claire.
-
-Fonctionnalités principales :
-- bouton de changement de thème ;
-- mode nuit basé sur la palette grenat/noir ;
-- mode jour plus clair ;
-- sauvegarde du choix dans localStorage ;
-- application du thème à tout le frontend.
-
-Technologies utilisées :
-- Angular
-- CSS variables
-- localStorage
-
-Packages supplémentaires :
-Aucun
-```
+Elle utilise uniquement Angular, CSS et `localStorage`. Le fichier `extension.sh` n’a donc pas besoin d’être modifié pour cette deuxième extension.
