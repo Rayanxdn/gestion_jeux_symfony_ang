@@ -84,9 +84,9 @@
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Mécanique principale</mat-label>
         <mat-select [(ngModel)]="jeu.mecanique" name="mecanique" required>
-          @for (m of mecaniques; track m) {
-            <mat-option [value]="m">
-              {{ m }}
+          @for (m of mecaniques; track m.value) {
+            <mat-option [value]="m.value">
+              {{ m.label }}
             </mat-option>
           }
         </mat-select>
@@ -102,6 +102,12 @@
           required
         ></textarea>
       </mat-form-field>
+
+    @if (error) {
+      <p class="form-error full-width">
+        {{ error }}
+      </p>
+    }
 
       <div class="actions-row full-width">
         <button mat-stroked-button type="button" (click)="goBack()">
