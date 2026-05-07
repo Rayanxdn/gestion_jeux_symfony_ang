@@ -1,11 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Observable, combineLatest, map } from 'rxjs';
-
 import { PartieService } from '../../services/partie.service';
 import { JeuService } from '../../services/jeu.service';
-
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatTableModule } from '@angular/material/table';
@@ -27,12 +25,12 @@ import { MatChipsModule } from '@angular/material/chips';
 })
 export class PartiesListComponent implements OnInit {
   parties$!: Observable<any>;
-
   displayedColumns = ['date', 'lieu', 'jeu', 'joueurs', 'duree', 'actions'];
 
   constructor(
     private partieService: PartieService,
-    private jeuService: JeuService
+    private jeuService: JeuService,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -52,7 +50,6 @@ export class PartiesListComponent implements OnInit {
           if (jeu['@id']) {
             jeuxByIri.set(jeu['@id'], jeu.nom);
           }
-
           if (jeu.id) {
             jeuxByIri.set(`/api/jeus/${jeu.id}`, jeu.nom);
           }
@@ -63,6 +60,8 @@ export class PartiesListComponent implements OnInit {
           jeuNom: this.resolveJeuName(partie.jeu, jeuxByIri)
         }));
 
+        this.cdr.detectChanges();
+
         return {
           ...partiesResponse,
           member: parties
@@ -72,30 +71,19 @@ export class PartiesListComponent implements OnInit {
   }
 
   resolveJeuName(jeu: any, jeuxByIri: Map<string, string>): string {
-    if (!jeu) {
-      return 'Jeu inconnu';
-    }
-
-    if (typeof jeu === 'object') {
-      return jeu.nom ?? 'Jeu inconnu';
-    }
-
-    if (typeof jeu === 'string') {
-      return jeuxByIri.get(jeu) ?? jeu;
-    }
-
-    return 'Jeu inconnu';
+    if (!jeu) return `Jeu inconnu`;
+    if (typeof jeu === 'object') return jeu.nom ?? `Jeu inconnu`;
+    if (typeof jeu === 'string') return jeuxByIri.get(jeu) ?? jeu;
+    return `Jeu inconnu`;
   }
 
   deletePartie(id: number): void {
-    const confirmation = confirm('Voulez-vous vraiment supprimer cette partie ?');
-
-    if (!confirmation) {
-      return;
-    }
+    const confirmation = confirm(`Voulez-vous vraiment supprimer cette partie ?`);
+    if (!confirmation) return;
 
     this.partieService.deletePartie(id).subscribe(() => {
       this.loadParties();
+      this.cdr.detectChanges();
     });
   }
 }

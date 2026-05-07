@@ -14,3 +14,97 @@
     padding: 16px;
   }
 }
+.app-shell {
+  min-height: calc(100vh - 64px);
+  padding: 32px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(circle at top left, var(--glow-top), transparent 34%),
+    radial-gradient(circle at bottom right, var(--glow-bottom), transparent 32%),
+    var(--shell-bg);
+}
+
+// Tablette
+@media (max-width: 1024px) {
+  .app-shell {
+    padding: 24px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .page-title {
+    font-size: 1.6rem !important;
+  }
+}
+
+// Mobile
+@media (max-width: 768px) {
+  .app-shell {
+    min-height: calc(100vh - 56px);
+    padding: 16px;
+  }
+
+  .page-title {
+    font-size: 1.3rem !important;
+  }
+
+  .page-subtitle {
+    font-size: 0.9rem !important;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+
+  .form-card {
+    padding: 16px !important;
+    border-radius: 12px !important;
+  }
+
+  .actions-row {
+    flex-direction: column !important;
+    gap: 8px !important;
+
+    button {
+      width: 100% !important;
+    }
+  }
+
+  .surface-card {
+    margin: 0 !important;
+  }
+
+  mat-form-field {
+    width: 100% !important;
+  }
+
+  .full-width {
+    grid-column: 1 !important;
+  }
+}
+
+// Très petit mobile
+@media (max-width: 480px) {
+  .app-shell {
+    padding: 8px;
+  }
+
+  .page-header {
+    margin-bottom: 16px !important;
+  }
+
+  .page-title {
+    font-size: 1.1rem !important;
+  }
+
+  .page-kicker {
+    font-size: 0.75rem !important;
+  }
+
+  mat-toolbar {
+    padding: 0 8px !important;
+  }
+}

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -45,7 +45,7 @@ export class JeuFormComponent implements OnInit {
 
   mecaniques = [
     { label: 'Coopération', value: Mecanique.COOPERATION },
-    { label: 'Placement d’ouvriers', value: Mecanique.PLACEMENT_OUVRIERS },
+    { label: `Placement d'ouvriers`, value: Mecanique.PLACEMENT_OUVRIERS },
     { label: 'Deck building', value: Mecanique.DECK_BUILDING },
     { label: 'Draft', value: Mecanique.DRAFT },
     { label: 'Enchères', value: Mecanique.ENCHERES },
@@ -63,7 +63,8 @@ export class JeuFormComponent implements OnInit {
   constructor(
     private jeuService: JeuService,
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -79,9 +80,11 @@ export class JeuFormComponent implements OnInit {
             ...jeu,
             mecanique: this.normalizeMecanique(jeu.mecanique)
           };
+          this.cdr.detectChanges();
         },
         error: () => {
-          this.error = 'Impossible de charger les informations du jeu.';
+          this.error = `Impossible de charger les informations du jeu.`;
+          this.cdr.detectChanges();
         }
       });
     }
@@ -115,80 +118,47 @@ export class JeuFormComponent implements OnInit {
       : this.jeuService.createJeu(jeuToSend);
 
     request.subscribe({
-      next: () => this.router.navigate(['/jeux']),
+      next: () => {
+        this.cdr.detectChanges();
+        this.router.navigate(['/jeux']);
+      },
       error: (error: HttpErrorResponse) => {
         if (error.status === 400) {
-          this.error = 'Les données du jeu sont invalides. Vérifiez les champs du formulaire.';
+          this.error = `Les données du jeu sont invalides. Vérifiez les champs du formulaire.`;
         } else if (error.status === 401) {
-          this.error = 'Vous devez être connecté pour effectuer cette action.';
+          this.error = `Vous devez être connecté pour effectuer cette action.`;
         } else if (error.status === 403) {
-          this.error = 'Seul un administrateur peut ajouter, modifier ou supprimer un jeu.';
+          this.error = `Seul un administrateur peut ajouter, modifier ou supprimer un jeu.`;
         } else if (error.status === 0) {
-          this.error = 'Impossible de contacter le serveur. Vérifiez que Symfony est lancé.';
+          this.error = `Impossible de contacter le serveur. Vérifiez que Symfony est lancé.`;
         } else {
           this.error = this.isEdit
-            ? 'Erreur lors de la modification du jeu.'
-            : 'Erreur lors de la création du jeu.';
+            ? `Erreur lors de la modification du jeu.`
+            : `Erreur lors de la création du jeu.`;
         }
+        this.cdr.detectChanges();
       }
     });
   }
 
   private validateJeu(): string {
-    if (!this.jeu.nom.trim()) {
-      return 'Veuillez renseigner le nom du jeu.';
-    }
-
-    if (!this.jeu.auteur.trim()) {
-      return 'Veuillez renseigner l’auteur du jeu.';
-    }
-
-    if (!this.jeu.editeur.trim()) {
-      return 'Veuillez renseigner l’éditeur du jeu.';
-    }
-
-    if (!this.jeu.description.trim()) {
-      return 'Veuillez renseigner une description.';
-    }
-
-    if (!this.jeu.mecanique) {
-      return 'Veuillez choisir une mécanique.';
-    }
-
-    if (Number(this.jeu.anneePublication) <= 0) {
-      return 'L’année de publication doit être positive.';
-    }
-
-    if (Number(this.jeu.nbJoueursMin) <= 0 || Number(this.jeu.nbJoueursMax) <= 0) {
-      return 'Le nombre de joueurs doit être positif.';
-    }
-
-    if (Number(this.jeu.nbJoueursMin) > Number(this.jeu.nbJoueursMax)) {
-      return 'Le nombre de joueurs minimum ne peut pas dépasser le maximum.';
-    }
-
-    if (Number(this.jeu.dureeMin) <= 0 || Number(this.jeu.dureeMax) <= 0) {
-      return 'La durée doit être positive.';
-    }
-
-    if (Number(this.jeu.dureeMin) > Number(this.jeu.dureeMax)) {
-      return 'La durée minimum ne peut pas dépasser la durée maximum.';
-    }
-
+    if (!this.jeu.nom.trim()) return `Veuillez renseigner le nom du jeu.`;
+    if (!this.jeu.auteur.trim()) return `Veuillez renseigner l'auteur du jeu.`;
+    if (!this.jeu.editeur.trim()) return `Veuillez renseigner l'éditeur du jeu.`;
+    if (!this.jeu.description.trim()) return `Veuillez renseigner une description.`;
+    if (!this.jeu.mecanique) return `Veuillez choisir une mécanique.`;
+    if (Number(this.jeu.anneePublication) <= 0) return `L'année de publication doit être positive.`;
+    if (Number(this.jeu.nbJoueursMin) <= 0 || Number(this.jeu.nbJoueursMax) <= 0) return `Le nombre de joueurs doit être positif.`;
+    if (Number(this.jeu.nbJoueursMin) > Number(this.jeu.nbJoueursMax)) return `Le nombre de joueurs minimum ne peut pas dépasser le maximum.`;
+    if (Number(this.jeu.dureeMin) <= 0 || Number(this.jeu.dureeMax) <= 0) return `La durée doit être positive.`;
+    if (Number(this.jeu.dureeMin) > Number(this.jeu.dureeMax)) return `La durée minimum ne peut pas dépasser la durée maximum.`;
     return '';
   }
 
   private normalizeMecanique(value: string): string {
-    if (!value) {
-      return Mecanique.COOPERATION;
-    }
-
+    if (!value) return Mecanique.COOPERATION;
     const normalized = value.toLowerCase();
-
-    const match = this.mecaniques.find(mecanique =>
-      mecanique.value === normalized
-    );
-
+    const match = this.mecaniques.find(mecanique => mecanique.value === normalized);
     return match?.value ?? normalized;
   }
 }

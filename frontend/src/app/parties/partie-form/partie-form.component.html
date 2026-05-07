@@ -12,6 +12,7 @@
 
   <mat-card class="surface-card form-card">
     <form class="form-grid" (ngSubmit)="onSubmit()">
+
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Date et heure</mat-label>
         <input
@@ -25,7 +26,18 @@
 
       <mat-form-field appearance="outline">
         <mat-label>Ville</mat-label>
-        <input matInput [(ngModel)]="partie.ville" name="ville" required />
+        <input
+          matInput
+          [formControl]="villeControl"
+          [matAutocomplete]="autoVille"
+          (input)="onVilleInput($event)"
+          required
+        />
+        <mat-autocomplete #autoVille="matAutocomplete" (optionSelected)="onVilleSelected($event.option.value)">
+          @for (ville of villesSuggestions; track ville) {
+            <mat-option [value]="ville">{{ ville }}</mat-option>
+          }
+        </mat-autocomplete>
       </mat-form-field>
 
       <mat-form-field appearance="outline">
@@ -88,11 +100,11 @@
         <button mat-stroked-button type="button" (click)="goBack()">
           Annuler
         </button>
-
         <button mat-flat-button class="primary-action" type="submit">
           {{ isEdit ? 'Modifier' : 'Ajouter' }}
         </button>
       </div>
+
     </form>
   </mat-card>
 </section>

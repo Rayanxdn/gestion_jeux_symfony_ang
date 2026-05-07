@@ -69,6 +69,9 @@ export class StatistiquesComponent implements OnInit, AfterViewInit, OnDestroy {
   private markersLayer?: L.LayerGroup;
   private mapReady = false;
 
+  // Cache en mémoire pour éviter les requêtes répétées
+  private geoCache = new Map<string, { lat: number; lng: number } | null>();
+
   constructor(
     private jeuService: JeuService,
     private partieService: PartieService,
@@ -85,20 +88,8 @@ export class StatistiquesComponent implements OnInit, AfterViewInit, OnDestroy {
         this.parties = this.extractCollection(partiesResponse);
 
         this.computeStatistics();
-        this.prepareLocations();
-
-        console.log('Stats calculées :', {
-          totalJeux: this.totalJeux,
-          totalParties: this.totalParties,
-          dureeMoyenne: this.dureeMoyenne,
-          joueursMoyens: this.joueursMoyens,
-          jeuLePlusJoue: this.jeuLePlusJoue,
-          villeLaPlusActive: this.villeLaPlusActive,
-          lieuLePlusFrequent: this.lieuLePlusFrequent,
-          topJeux: this.topJeux,
-          topVilles: this.topVilles,
-          topLieux: this.topLieux
-        });
+        // Grouper par ville uniquement pour réduire le nombre de requêtes géocodage
+        this.prepareLocationsByVille();
 
         this.changeDetector.detectChanges();
 
@@ -132,22 +123,10 @@ export class StatistiquesComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private extractCollection(response: any): any[] {
-    if (!response) {
-      return [];
-    }
-
-    if (Array.isArray(response)) {
-      return response;
-    }
-
-    if (Array.isArray(response.member)) {
-      return response.member;
-    }
-
-    if (Array.isArray(response['hydra:member'])) {
-      return response['hydra:member'];
-    }
-
+    if (!response) return [];
+    if (Array.isArray(response)) return response;
+    if (Array.isArray(response.member)) return response.member;
+    if (Array.isArray(response['hydra:member'])) return response['hydra:member'];
     return [];
   }
 
@@ -164,7 +143,6 @@ export class StatistiquesComponent implements OnInit, AfterViewInit, OnDestroy {
     );
 
     const jeuxByIri = this.createJeuxByIriMap();
-
     const jeuCounter = new Map<string, number>();
     const villeCounter = new Map<string, number>();
     const lieuCounter = new Map<string, number>();
@@ -173,20 +151,12 @@ export class StatistiquesComponent implements OnInit, AfterViewInit, OnDestroy {
     for (const partie of this.parties) {
       const jeuNom = this.resolveJeuName(partie.jeu, jeuxByIri);
       this.incrementCounter(jeuCounter, jeuNom);
-
-      if (partie.ville) {
-        this.incrementCounter(villeCounter, partie.ville);
-      }
-
-      if (partie.nomLieu) {
-        this.incrementCounter(lieuCounter, `${partie.nomLieu} — ${partie.ville}`);
-      }
+      if (partie.ville) this.incrementCounter(villeCounter, partie.ville);
+      if (partie.nomLieu) this.incrementCounter(lieuCounter, `${partie.nomLieu} — ${partie.ville}`);
     }
 
     for (const jeu of this.jeux) {
-      if (jeu.mecanique) {
-        this.incrementCounter(mecaniqueCounter, jeu.mecanique);
-      }
+      if (jeu.mecanique) this.incrementCounter(mecaniqueCounter, jeu.mecanique);
     }
 
     this.topJeux = this.toRanking(jeuCounter, 5);
@@ -199,44 +169,31 @@ export class StatistiquesComponent implements OnInit, AfterViewInit, OnDestroy {
     this.mecaniquePrincipale = this.toRanking(mecaniqueCounter, 1)[0]?.label ?? 'Aucune';
   }
 
-  private prepareLocations(): void {
+  // Grouper par ville uniquement → beaucoup moins de requêtes géocodage
+  private prepareLocationsByVille(): void {
     const jeuxByIri = this.createJeuxByIriMap();
     const groups = new Map<string, any[]>();
 
     for (const partie of this.parties) {
       const ville = this.normalizeText(partie.ville);
-      const nomLieu = this.normalizeText(partie.nomLieu);
+      if (!ville) continue;
 
-      if (!ville) {
-        continue;
-      }
-
-      const key = `${nomLieu || 'Lieu non précisé'}|${ville}`;
-
-      if (!groups.has(key)) {
-        groups.set(key, []);
-      }
-
-      groups.get(key)?.push(partie);
+      if (!groups.has(ville)) groups.set(ville, []);
+      groups.get(ville)?.push(partie);
     }
 
-    this.locationGroups = Array.from(groups.entries()).map(([key, groupParties]) => {
-      const first = groupParties[0];
-
+    this.locationGroups = Array.from(groups.entries()).map(([ville, groupParties]) => {
+      const lieux = [...new Set(groupParties.map(p => p.nomLieu).filter(Boolean))];
       const jeux = Array.from(
-        new Set(
-          groupParties.map(partie => this.resolveJeuName(partie.jeu, jeuxByIri))
-        )
+        new Set(groupParties.map(partie => this.resolveJeuName(partie.jeu, jeuxByIri)))
       );
 
       return {
-        key,
-        ville: first.ville,
-        nomLieu: first.nomLieu || 'Lieu non précisé',
+        key: ville,
+        ville: groupParties[0].ville,
+        nomLieu: lieux.join(', ') || 'Plusieurs lieux',
         count: groupParties.length,
-        dureeMoyenne: this.average(
-          groupParties.map(partie => Number(partie.duree) || 0)
-        ),
+        dureeMoyenne: this.average(groupParties.map(p => Number(p.duree) || 0)),
         jeux,
         geocoded: false
       };
@@ -244,9 +201,7 @@ export class StatistiquesComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private initMap(): void {
-    if (this.map) {
-      return;
-    }
+    if (this.map) return;
 
     this.map = L.map('parties-map', {
       center: [46.603354, 1.888334],
@@ -262,17 +217,32 @@ export class StatistiquesComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private async geocodeLocationsAndRenderMap(): Promise<void> {
-    if (!this.map || !this.markersLayer) {
-      return;
-    }
+    if (!this.map || !this.markersLayer) return;
 
-    this.geocodingMessage = 'Géocodage des lieux en cours...';
+    this.geocodingMessage = `Géocodage de ${this.locationGroups.length} ville(s)...`;
     this.changeDetector.detectChanges();
 
     const geocodedLocations: LocationGroup[] = [];
 
     for (const location of this.locationGroups) {
-      const coordinates = await this.geocodeLocation(location);
+      // Vérifier d'abord localStorage puis cache mémoire
+      const cacheKey = `geo:${location.ville}, France`;
+      const cached = this.geoCache.get(cacheKey)
+        ?? this.getFromLocalStorage(cacheKey);
+
+      if (cached !== undefined) {
+        if (cached) {
+          location.lat = cached.lat;
+          location.lng = cached.lng;
+          location.geocoded = true;
+          geocodedLocations.push(location);
+        }
+        // Pas de delay si on utilise le cache
+        continue;
+      }
+
+      const coordinates = await this.fetchCoordinates(`${location.ville}, France`);
+      this.geoCache.set(cacheKey, coordinates);
 
       if (coordinates) {
         location.lat = coordinates.lat;
@@ -281,38 +251,39 @@ export class StatistiquesComponent implements OnInit, AfterViewInit, OnDestroy {
         geocodedLocations.push(location);
       }
 
+      // Delay uniquement pour les vraies requêtes HTTP
       await this.delay(1100);
     }
 
     this.renderMarkers(geocodedLocations);
 
-    if (geocodedLocations.length === 0) {
-      this.geocodingMessage = 'Aucun lieu n’a pu être placé sur la carte.';
-    } else {
-      this.geocodingMessage = `${geocodedLocations.length} lieu(x) affiché(s) sur la carte.`;
-    }
+    this.geocodingMessage = geocodedLocations.length === 0
+      ? `Aucun lieu n'a pu être placé sur la carte.`
+      : `${geocodedLocations.length} ville(s) affichée(s) sur la carte.`;
 
     this.changeDetector.detectChanges();
   }
 
-  private async geocodeLocation(
-    location: LocationGroup
-  ): Promise<{ lat: number; lng: number } | null> {
-    const preciseQuery = `${location.nomLieu}, ${location.ville}, France`;
-    const cityQuery = `${location.ville}, France`;
-
-    return await this.fetchCoordinates(preciseQuery)
-      ?? await this.fetchCoordinates(cityQuery);
+  private getFromLocalStorage(key: string): { lat: number; lng: number } | null | undefined {
+    try {
+      const cached = localStorage.getItem(key);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        this.geoCache.set(key, parsed);
+        return parsed;
+      }
+    } catch {}
+    return undefined;
   }
 
-  private async fetchCoordinates(
-    query: string
-  ): Promise<{ lat: number; lng: number } | null> {
+  private async fetchCoordinates(query: string): Promise<{ lat: number; lng: number } | null> {
     const cacheKey = `geo:${query}`;
     const cached = localStorage.getItem(cacheKey);
 
     if (cached) {
-      return JSON.parse(cached);
+      try {
+        return JSON.parse(cached);
+      } catch {}
     }
 
     const params = new URLSearchParams({
@@ -326,12 +297,9 @@ export class StatistiquesComponent implements OnInit, AfterViewInit, OnDestroy {
       const response = await fetch(
         `https://nominatim.openstreetmap.org/search?${params.toString()}`
       );
-
       const data = await response.json();
 
-      if (!Array.isArray(data) || data.length === 0) {
-        return null;
-      }
+      if (!Array.isArray(data) || data.length === 0) return null;
 
       const coordinates = {
         lat: Number(data[0].lat),
@@ -339,7 +307,6 @@ export class StatistiquesComponent implements OnInit, AfterViewInit, OnDestroy {
       };
 
       localStorage.setItem(cacheKey, JSON.stringify(coordinates));
-
       return coordinates;
     } catch {
       return null;
@@ -347,18 +314,13 @@ export class StatistiquesComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private renderMarkers(locations: LocationGroup[]): void {
-    if (!this.map || !this.markersLayer) {
-      return;
-    }
+    if (!this.map || !this.markersLayer) return;
 
     this.markersLayer.clearLayers();
-
     const bounds: L.LatLngTuple[] = [];
 
     for (const location of locations) {
-      if (location.lat === undefined || location.lng === undefined) {
-        continue;
-      }
+      if (location.lat === undefined || location.lng === undefined) continue;
 
       const markerIcon = L.divIcon({
         className: 'custom-map-marker',
@@ -368,13 +330,11 @@ export class StatistiquesComponent implements OnInit, AfterViewInit, OnDestroy {
         popupAnchor: [0, -18]
       });
 
-      const marker = L.marker([location.lat, location.lng], {
-        icon: markerIcon
-      });
+      const marker = L.marker([location.lat, location.lng], { icon: markerIcon });
 
       marker.bindPopup(`
-        <strong>${location.nomLieu}</strong><br>
-        ${location.ville}<br>
+        <strong>${location.ville}</strong><br>
+        Lieux : ${location.nomLieu}<br>
         ${location.count} partie(s)<br>
         Durée moyenne : ${location.dureeMoyenne} min<br>
         Jeux : ${location.jeux.slice(0, 4).join(', ')}
@@ -394,33 +354,17 @@ export class StatistiquesComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private createJeuxByIriMap(): Map<string, any> {
     const jeuxByIri = new Map<string, any>();
-
     for (const jeu of this.jeux) {
-      if (jeu['@id']) {
-        jeuxByIri.set(jeu['@id'], jeu);
-      }
-
-      if (jeu.id) {
-        jeuxByIri.set(`/api/jeus/${jeu.id}`, jeu);
-      }
+      if (jeu['@id']) jeuxByIri.set(jeu['@id'], jeu);
+      if (jeu.id) jeuxByIri.set(`/api/jeus/${jeu.id}`, jeu);
     }
-
     return jeuxByIri;
   }
 
   private resolveJeuName(jeu: any, jeuxByIri: Map<string, any>): string {
-    if (!jeu) {
-      return 'Jeu inconnu';
-    }
-
-    if (typeof jeu === 'object') {
-      return jeu.nom ?? 'Jeu inconnu';
-    }
-
-    if (typeof jeu === 'string') {
-      return jeuxByIri.get(jeu)?.nom ?? jeu;
-    }
-
+    if (!jeu) return 'Jeu inconnu';
+    if (typeof jeu === 'object') return jeu.nom ?? 'Jeu inconnu';
+    if (typeof jeu === 'string') return jeuxByIri.get(jeu)?.nom ?? jeu;
     return 'Jeu inconnu';
   }
 
@@ -437,13 +381,8 @@ export class StatistiquesComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private average(values: number[]): number {
     const validValues = values.filter(value => value > 0);
-
-    if (validValues.length === 0) {
-      return 0;
-    }
-
+    if (validValues.length === 0) return 0;
     const total = validValues.reduce((sum, value) => sum + value, 0);
-
     return Math.round(total / validValues.length);
   }
 

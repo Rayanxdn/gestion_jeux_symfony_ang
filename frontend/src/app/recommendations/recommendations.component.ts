@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -14,25 +14,31 @@ import { JeuService } from '../services/jeu.service';
 export class RecommendationsComponent implements OnInit {
   jeux: any[] = [];
   jeuxFiltres: any[] = [];
-
   nbJoueurs: number | null = null;
   dureeMax: number | null = null;
   mecanique: string = '';
-
   mecaniques: string[] = [];
 
-  constructor(private jeuService: JeuService) {}
+  constructor(
+    private jeuService: JeuService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit(): void {
-    this.jeuService.getJeux().subscribe((response: any) => {
-      this.jeux = response['member'] ?? [];
-      this.jeuxFiltres = this.jeux;
-
-      this.mecaniques = [...new Set(
-        this.jeux
-          .map(jeu => jeu.mecanique)
-          .filter(mecanique => mecanique !== null && mecanique !== undefined && mecanique !== '')
-      )];
+    this.jeuService.getJeux().subscribe({
+      next: (response: any) => {
+        this.jeux = response['member'] ?? [];
+        this.jeuxFiltres = this.jeux;
+        this.mecaniques = [...new Set(
+          this.jeux
+            .map(jeu => jeu.mecanique)
+            .filter(mecanique => mecanique !== null && mecanique !== undefined && mecanique !== '')
+        )];
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.cdr.detectChanges();
+      }
     });
   }
 
@@ -41,17 +47,15 @@ export class RecommendationsComponent implements OnInit {
       const joueursOk =
         !this.nbJoueurs ||
         (jeu.nbJoueursMin <= this.nbJoueurs && jeu.nbJoueursMax >= this.nbJoueurs);
-
       const dureeOk =
         !this.dureeMax ||
         jeu.dureeMin <= this.dureeMax;
-
       const mecaniqueOk =
         !this.mecanique ||
         jeu.mecanique === this.mecanique;
-
       return joueursOk && dureeOk && mecaniqueOk;
     });
+    this.cdr.detectChanges();
   }
 
   reset(): void {
@@ -59,5 +63,6 @@ export class RecommendationsComponent implements OnInit {
     this.dureeMax = null;
     this.mecanique = '';
     this.jeuxFiltres = this.jeux;
+    this.cdr.detectChanges();
   }
 }
