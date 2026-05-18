@@ -1,12 +1,5 @@
 # CC2 - Gestion de parties de jeux de société
 
-## Membres du groupe 22
-
-- Touak Rayane
-- Fetmouche Elyes
-- Hacini Kamilia
-- Chibane Sarah
-
 ## Question 1
 
 ### Propriétés de l'entité Partie
